@@ -41,14 +41,34 @@ function gate(join){let g=document.getElementById('gate');if(!g){g=document.crea
   bt.disabled=false;if(bad){er.textContent=MSG[bad]||MSG.server;return}bye=false;start()}}
 let bye=false;
 sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&!bye){bye=true;setTimeout(()=>gate(false),0)}});
-function boot0(){if(ls.getItem('hk-auth'))start();else gate(true)}
+
+/* נעילת מסך עם Face ID: מפתח גישה שנשמר במכשיר, ובדיקה בכל פתיחה ואחרי דקה ברקע */
+const LKEY='hk-lock',GRACE=60000,b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),un64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+let hidAt=0,asking=false;
+const lockOn=()=>!!rd(LKEY,null)?.id&&!!ls.getItem('hk-auth');
+async function mail(){if(!email){const r=await sb.auth.getSession().catch(()=>null);email=r?.data?.session?.user?.email||''}return email}
+async function faceOn(){try{if(!window.PublicKeyCredential||!await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())return toast('המכשיר הזה לא תומך בנעילה עם Face ID');
+  const c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'הכסף שלי',id:location.hostname},user:{id:rnd(16),name:email||'הכסף שלי',displayName:'הכסף שלי'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},timeout:60000,attestation:'none'}});
+  wr(LKEY,{id:b64(c.rawId)});fire('meta');toast('הנעילה פועלת. בפתיחה הבאה יתבקש Face ID')}catch{toast('הנעילה לא הופעלה. נסה שוב')}}
+function faceOff(){box('לכבות את הנעילה?','<b>האפליקציה תיפתח בלי Face ID</b><small>רק במכשיר הזה</small>','כיבוי',()=>{ls.removeItem(LKEY);fire('meta');toast('הנעילה כבויה')})}
+async function face(){if(asking)return;asking=true;const er=document.querySelector('#lock .red');if(er)er.textContent='';try{
+  const c=await navigator.credentials.get({publicKey:{challenge:rnd(32),rpId:location.hostname,allowCredentials:[{type:'public-key',id:un64(rd(LKEY,{}).id),transports:['internal']}],userVerification:'required',timeout:60000}});
+  if(c&&new Uint8Array(c.response.authenticatorData)[32]&4)return unlock();throw 0}catch{const e=document.querySelector('#lock .red');if(e)e.textContent='לא זוהה. לחץ כדי לנסות שוב.'}finally{asking=false}}
+function unlock(){const d=document.getElementById('lock');if(d){d.close();d.remove()}}
+function lock(auto){if(!lockOn())return;let d=document.getElementById('lock');if(!d){d=document.createElement('dialog');d.id='lock';d.oncancel=e=>e.preventDefault();d.addEventListener('keydown',e=>{if(e.key==='Escape')e.preventDefault()});
+  d.innerHTML=`<div><img src="coin-192.png" alt="" width="96" height="96"><h2 tabindex="-1" autofocus>הכסף שלי נעול</h2><p class="red" role="alert"></p><button class="btn big" id="lkf">פתיחה עם Face ID</button><button class="btn soft" id="lkp">כניסה עם סיסמה</button><form hidden><input name="password" type="password" inputmode="numeric" autocomplete="current-password" aria-label="סיסמה" placeholder="סיסמה" dir="ltr" required><button class="btn">פתיחה</button></form></div>`;
+  document.body.append(d);const f=d.querySelector('form'),er=d.querySelector('.red');d.querySelector('#lkf').onclick=face;d.querySelector('#lkp').onclick=()=>{f.hidden=false;f.password.focus()};
+  f.onsubmit=async e=>{e.preventDefault();er.textContent='';const b=f.querySelector('button');b.disabled=true;const m=await mail(),r=await sb.auth.signInWithPassword({email:m,password:f.password.value}).catch(()=>({error:{}}));b.disabled=false;f.password.value='';if(r.error)er.textContent=r.error.status===400?'הסיסמה לא נכונה.':'אין חיבור. נסה Face ID, או סיסמה כשיהיה אינטרנט.';else unlock()}}
+ if(!d.open)d.showModal();if(auto)setTimeout(()=>{if(!document.hidden&&document.getElementById('lock'))face()},350)}
+document.addEventListener('visibilitychange',()=>{if(!lockOn()||asking)return;if(document.hidden){if(!document.getElementById('lock')){hidAt=Date.now();lock(false)}}else if(document.getElementById('lock')){if(hidAt&&Date.now()-hidAt<GRACE)unlock();else lock(true);hidAt=0}});
+function boot0(){if(ls.getItem('hk-auth')){lock(true);start()}else gate(true)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ls.getItem('hk-auth')){flush().then(()=>pull())}});
 addEventListener('online',()=>flush().then(()=>pull(true)));setInterval(()=>{if(Q.length&&!document.hidden)flush()},20000);
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 document.readyState==='loading'?addEventListener('DOMContentLoaded',boot0):boot0();
 
 /* חשבון, גיבוי והזמנה */
-const card=()=>`<section class="card"><h2>החשבון והגיבוי</h2><p class="mute" style="margin-top:6px"><span dir="ltr">${esc(email)}</span></p><p class="sum" id="solost">${stText()}</p><div class="acts" style="margin-top:10px"><button class="btn" data-a="solo-backup">גיבוי לקובץ</button><button class="btn soft" data-a="solo-restore">שחזור מגיבוי</button></div><div class="acts" style="margin-top:10px"><button class="btn soft" data-a="solo-invite">קוד הזמנה</button><button class="btn soft" data-a="solo-out">יציאה</button></div></section>`;
+const card=()=>`<section class="card"><h2>החשבון והגיבוי</h2><p class="mute" style="margin-top:6px"><span dir="ltr">${esc(email)}</span></p><p class="sum" id="solost">${stText()}</p><div class="acts" style="margin-top:10px"><button class="btn" data-a="solo-backup">גיבוי לקובץ</button><button class="btn soft" data-a="solo-restore">שחזור מגיבוי</button></div><div class="acts" style="margin-top:10px"><button class="btn soft" data-a="solo-invite">קוד הזמנה</button><button class="btn soft" data-a="solo-out">יציאה</button></div></section><section class="card"><h2>נעילה עם Face ID</h2><p class="mute" style="margin-top:6px">${lockOn()?'פועלת. האפליקציה ננעלת בכל פתיחה, ואחרי דקה ברקע.':'האפליקציה תבקש Face ID בכל פתיחה, ואחרי דקה ברקע. צריך להפעיל בכל טלפון בנפרד.'}</p><button class="btn ${lockOn()?'soft':''}" style="width:100%;margin-top:12px" data-a="solo-face">${lockOn()?'כיבוי הנעילה':'הפעלת Face ID'}</button></section>`;
 const box=(h,b,y,fn)=>{const d=document.getElementById('ask');d.innerHTML=`<h2 id="askt" tabindex="-1" autofocus>${h}</h2><div class="what">${b}</div><div class="acts">${y?`<button class="btn soft" id="askn">ביטול</button><button class="btn" id="asky">${y}</button>`:'<button class="btn" id="askn" style="grid-column:1/-1">סגירה</button>'}</div>`;document.getElementById('askn').onclick=()=>d.close();if(y)document.getElementById('asky').onclick=()=>{d.close();fn()};d.open||d.showModal()};
 async function backup(){const t=new Date().toLocaleDateString('sv'),f=new File([JSON.stringify({app:'hakesef',v:1,at:new Date().toISOString(),docs:Object.fromEntries(COLS.filter(c=>c!=='inbox').map(c=>[c,D[c]]))})],`hakesef-backup-${t}.json`,{type:'application/json'});
  if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch{}return}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
@@ -60,10 +80,10 @@ function invite(){const l=people().filter(q=>canEdit(q.id)),one=async pid=>{cons
  const others=l.filter(q=>q.id!==ME.me);if(!others.length)return box('קוד הזמנה','<b>כל האנשים כבר מחוברים</b><small>כדי להזמין עוד מישהו, הוסף קודם אדם חדש: עבודה, לחיצה על השם, ״אדם חדש״. שכחת סיסמה? אפשר ליצור קוד לעצמך.</small>','קוד לעצמי',()=>one(ME.me));
  box('למי הקוד?',`<div style="display:grid;gap:8px">${others.map(q=>`<button class="btn soft" style="background:#fff" data-pid="${esc(q.id)}">${esc(q.name)}</button>`).join('')}</div>`);for(const b of document.querySelectorAll('#ask [data-pid]'))b.onclick=()=>{document.getElementById('ask').close();one(b.dataset.pid)}}
 const canEdit=pid=>!pid||pid===ME.me||!ME.claimed.includes(pid);
-function out(){box('לצאת מהחשבון?',Q.length?'<b>יש שינויים שעוד לא נשמרו</b><small>אם תצא עכשיו הם יימחקו</small>':'<b>הנתונים נשארים שמורים</b><small>תצטרך להיכנס שוב עם המייל והסיסמה</small>','יציאה',async()=>{bye=true;await sb.auth.signOut({scope:'local'}).catch(()=>{});for(const k of['hk-data','hk-queue','hk-auth','hk-me','who','scope'])ls.removeItem(k);location.reload()})}
+function out(){box('לצאת מהחשבון?',Q.length?'<b>יש שינויים שעוד לא נשמרו</b><small>אם תצא עכשיו הם יימחקו</small>':'<b>הנתונים נשארים שמורים</b><small>תצטרך להיכנס שוב עם המייל והסיסמה</small>','יציאה',async()=>{bye=true;await sb.auth.signOut({scope:'local'}).catch(()=>{});for(const k of['hk-data','hk-queue','hk-auth','hk-me','hk-lock','who','scope'])ls.removeItem(k);location.reload()})}
 /* אפל פיי: האוטומציה שולחת ישר לכאן */
 async function payKey(pid){const r=await sb.rpc('new_pay_token',{p_person:pid});if(r.error)return toast('לא הצלחתי ליצור מפתח. בדוק חיבור');const sel='style="user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;font-size:15px" dir="ltr"';
  box('המפתח מוכן',`<small>כתובת</small><b ${sel}>${URL_}/functions/v1/pay</b><small style="margin-top:8px">token</small><b ${sel}>${esc(r.data)}</b><small style="margin-top:8px">המפתח מוצג רק עכשיו. מפתח חדש מבטל את הקודם.</small>`);return true}
 const inbox=()=>Object.entries(D.inbox).map(([id,x])=>{const d=new Date(x.date);return{id,p:x.p,amount:x.amount,name:x.name,ct:x.card,at:isNaN(d)?new Date():d}});
-function act(d){const f={'solo-backup':backup,'solo-restore':restore,'solo-invite':invite,'solo-out':out}[d.a];if(f)f();return!!f}
+function act(d){const f={'solo-backup':backup,'solo-restore':restore,'solo-invite':invite,'solo-out':out,'solo-face':lockOn()?faceOff:faceOn}[d.a];if(f)f();return!!f}
 return{canEdit,me:()=>ME.me,card,act,payKey,inbox,onInbox:f=>{L.inbox=f;fire('inbox')},_:{D:()=>D,Q:()=>Q,pull,flush}}})();
