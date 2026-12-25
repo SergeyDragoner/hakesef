@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>הכסף שלי</title>
+<link rel="apple-touch-icon" sizes="180x180" href="https://sergeydragoner.github.io/hakesef/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="https://sergeydragoner.github.io/hakesef/coin-192.png"><link rel="manifest" href="manifest.webmanifest?v=2">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://wgkjwykiooblynunrdlj.supabase.co wss://wgkjwykiooblynunrdlj.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="הכסף שלי"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#4f9bd8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">
@@ -601,7 +601,7 @@ window.claude={use:async n=>n==='db'?(await opened,api):null};
 /* כניסה */
 const MSG={code:'הקוד לא נכון, פג תוקף או כבר נוצל.',password:'הסיסמה צריכה להיות לפחות 8 תווים, ולא קלה מדי.',input:'בדוק את הקוד ואת המייל.',server:'משהו השתבש. נסה שוב עוד רגע.',net:'אין חיבור לאינטרנט. נסה שוב.',bad:'המייל או הסיסמה לא נכונים.'};
 function gate(join){let g=document.getElementById('gate');if(!g){g=document.createElement('div');g.id='gate';document.body.append(g)}
- g.innerHTML=`<form class="card"><img src="icon-192.png" alt="" width="84" height="84"><h1>הכסף שלי</h1><p class="mute">${join?'כניסה ראשונה, או סיסמה חדשה, עם קוד הזמנה':'כניסה לחשבון'}</p>
+ g.innerHTML=`<form class="card"><img src="coin-192.png" alt="" width="84" height="84"><h1>הכסף שלי</h1><p class="mute">${join?'כניסה ראשונה, או סיסמה חדשה, עם קוד הזמנה':'כניסה לחשבון'}</p>
  ${join?'<label>קוד הזמנה<input name="code" required autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr"></label>':''}
  <label>מייל<input name="email" type="email" required autocomplete="username" dir="ltr"></label><label>${join?'סיסמה חדשה (לפחות 8 תווים)':'סיסמה'}<input name="password" type="password" required minlength="8" autocomplete="${join?'new-password':'current-password'}" dir="ltr"></label>
  <p class="red" role="alert"></p><button class="btn big">${join?'יצירת חשבון וכניסה':'כניסה'}</button><button type="button" class="btn soft">${join?'כבר יש לי חשבון':'יש לי קוד הזמנה'}</button></form>`;
