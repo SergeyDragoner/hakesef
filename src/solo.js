@@ -16,7 +16,7 @@ async function flush(){if(busy)return;busy=true;try{while(Q.length){const o=Q[0]
   if(r.error){const s=r.status||0;if(s===400||s===403||s===409||s===422){Q=Q.filter(x=>x!==o);keep();toast('שינוי אחד לא נשמר. נסה שוב');gen++;pull(true);continue}setState('off');return}
   gen++;Q=Q.filter(x=>x!==o);keep();setState('ok')}}finally{busy=false}}
 function write(c,id,d){gen++;d=d?JSON.parse(JSON.stringify(d)):null;put(c,id,d);Q=Q.filter((x,n)=>!(x.c===c&&x.i===id&&!(busy&&n===0)));Q.push({c,i:id,d});keep();fire(c);setState(state);flush()}
-async function who(){const r=await sb.rpc('whoami').catch(()=>null);const w=r?.data;if(!w?.me)return;const n={me:w.me,claimed:w.claimed||[]};if(JSON.stringify(n)!==JSON.stringify(ME)){ME=n;wr('hk-me',ME);fire('meta')}}
+async function who(){let w=null;try{w=(await sb.rpc('whoami')).data}catch{}if(!w?.me)return;const n={me:w.me,claimed:w.claimed||[]};if(JSON.stringify(n)!==JSON.stringify(ME)){ME=n;wr('hk-me',ME);fire('meta')}}
 async function pull(force){if(!force&&Date.now()-lastPull<4000)return;lastPull=Date.now();who();const g=gen,N=blank();let from=0;
   for(;;){let r;try{r=await sb.from('docs').select('col,id,data').order('col').order('id').range(from,from+999)}catch(e){r={error:e}}
     if(r.error){setState('off');return false}for(const x of r.data)if(N[x.col])N[x.col][x.id]=x.data;if(r.data.length<1000)break;from+=1000}
@@ -94,7 +94,7 @@ function invite(){const l=people().filter(q=>free(q.id)),one=async pid=>{const q
  box('למי הקוד?',`<div style="display:grid;gap:8px">${others.map(q=>`<button class="btn soft" style="background:#fff" data-pid="${esc(q.id)}">${esc(q.name)}</button>`).join('')}</div>`);for(const b of document.querySelectorAll('#ask [data-pid]'))b.onclick=()=>{document.getElementById('ask').close();one(b.dataset.pid)}}
 const free=pid=>!pid||pid===ME.me||!ME.claimed.includes(pid);
 /* הנתונים של אדם אחר תמיד לצפייה בלבד. כל עוד הוא לא התחבר בעצמו אפשר לפתוח אותם זמנית בכוונה */
-let OPEN='';const canEdit=pid=>!pid||pid===ME.me||!ME.me||!D.meta[pid]||(pid===OPEN&&free(pid));
+let OPEN='';const canEdit=pid=>!pid||pid===(ME.me||people()[0]?.id)||!D.meta[pid]||(pid===OPEN&&free(pid));
 const canOpen=pid=>free(pid)&&!canEdit(pid),shut1=pid=>{if(OPEN&&OPEN!==pid)OPEN=''},isOpen=pid=>!!pid&&pid===OPEN&&free(pid);
 function open1(pid){const q=people().find(x=>x.id===pid);if(q&&canOpen(pid))box('לערוך את הנתונים של '+esc(q.name)+'?','<b>העריכה תיפתח זמנית</b><small>היא ננעלת שוב כשעוברים לאדם אחר או יוצאים מהאפליקציה</small>','פתיחה',()=>{OPEN=pid;fire('meta')})}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&OPEN){OPEN='';fire('meta')}});
