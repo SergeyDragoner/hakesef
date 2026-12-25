@@ -1,0 +1,75 @@
+import re,hashlib,shutil,os
+R='/home/claude/solo/';O=R+'site/'
+s=open('/home/claude/app/index.html').read()
+def r(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a[:90]); s=s.replace(a,b)
+s=re.sub(r'<meta name="claude:search"[^>]*>\n','',s)
+r('<title>הכסף שלי</title>','''<title>הכסף שלי</title>
+<link rel="apple-touch-icon" sizes="180x180" href="https://sergeydragoner.github.io/hakesef/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="https://sergeydragoner.github.io/hakesef/coin-192.png"><link rel="manifest" href="manifest.webmanifest?v=2">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://wgkjwykiooblynunrdlj.supabase.co wss://wgkjwykiooblynunrdlj.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="הכסף שלי"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#4f9bd8">''')
+r('#ask{margin:auto;','''#top{position:fixed;inset:0 0 auto;height:env(safe-area-inset-top);z-index:8;background:#4f9bd8}#hero{background:linear-gradient(#4f9bd8,#8ecbf0 110px,#bfe3f8 62%,#e3f4fd)}
+#gate{position:fixed;inset:0;z-index:50;overflow:auto;display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top)) 18px 24px;background:linear-gradient(#4f9bd8,#bfe3f8 60%,#e3f4fd)}#gate form{width:100%;max-width:400px;display:grid;gap:13px;justify-items:stretch;text-align:center}#gate img{margin:auto;border-radius:20px}#gate h1{font-size:26px;font-weight:700}#gate label{text-align:start}#gate input{text-align:left}#gate .red:empty{display:none}#gate .kb{min-height:36px;padding:4px;color:var(--ice);font-size:15px;justify-self:center}#gate [name=password]{font-size:22px;letter-spacing:4px}
+#ask{margin:auto;''')
+r('<div id="snow" aria-hidden="true"></div>','<div id="top" aria-hidden="true"></div>\n<div id="snow" aria-hidden="true"></div>')
+r("window.__t={","window.__t={SOLO,")
+i=s.rindex('<script');j=s.index('>',i)+1
+s=s[:i]+'<script src="supabase.js"></script>\n'+s[i:j]+'\n'+s[j:]
+r("$=i=>document.getElementById(i),esc=","$=i=>document.getElementById(i),esc=")
+# storage layer goes in right before loading starts
+r("/* טעינה */",open(R+'solo.js').read()+"\nSOLO.onInbox(()=>{if(ready)paint()});\n/* טעינה */")
+r("$('main').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const d=b.dataset;","$('main').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const d=b.dataset;if(SOLO.act(d))return;")
+# Apple Pay straight from the phone, no mail
+i=s.index("async function apSync(force)");j=s.index("const apNew=()=>{",i)
+s=s[:i]+"""function apSync(){}
+const apFill=()=>{apQ=SOLO.inbox().filter(x=>people().some(q=>q.id===x.p)).map(x=>({id:x.id,p:x.p,amount:apNum(x.amount),fx:/\\$|usd|€|eur|£|gbp/i.test(x.amount),raw:x.amount,name:x.name,ct:x.ct,date:dstr(x.at)}))};
+"""+s[j:]
+r("const apNew=()=>{const d=PAY().done","const apNew=()=>{apFill();const d=PAY().done")
+r("function apBox(){if(!PAY().on)return'';","function apBox(){")
+i=s.index("const apSetup=()=>{");j=s.index("function apAct(d){",i)
+s=s[:i]+"""const apSetup=()=>SOLO.card()+`<section class="card"><h2>קניות אוטומטיות מאפל פיי</h2><p class="mute" style="margin-top:6px">אחרי כל תשלום האייפון שולח את הקנייה לכאן, והיא מחכה לאישור במסך הקניות. לכל טלפון צריך מפתח משלו.</p><div style="margin-top:8px">${people().map(q=>`<div class="row"><span class="g">${esc(q.name)}<small>${PAY().keys?.[q.id]?'מפתח נוצר':'עוד אין מפתח'}</small></span><button class="btn soft" data-a="apkey" data-id="${esc(q.id)}">${PAY().keys?.[q.id]?'מפתח חדש':'יצירת מפתח'}</button></div>`).join('')}</div></section>`;
+"""+s[j:]
+i=s.index(" if(d.a==='apon'){");j=s.index(" if(d.a==='apall')",i)
+s=s[:i]+" if(d.a==='apkey')return SOLO.payKey(d.id).then(ok=>ok&&savePay({keys:{...PAY().keys,[d.id]:true}}));\n"+s[j:]
+open(O+'index.html','w').write(s)
+shutil.copy(R+'node_modules/@supabase/supabase-js/dist/umd/supabase.js',O+'supabase.js')
+from PIL import Image
+ic=Image.open('/home/claude/out/app-icon.png').convert('RGB')
+for n in(180,192,512):ic.resize((n,n),Image.LANCZOS).save(O+{180:'apple-touch-icon.png',192:'coin-192.png',512:'coin-512.png'}[n],optimize=True)
+open(O+'manifest.webmanifest','w').write('{"name":"הכסף שלי","short_name":"הכסף שלי","lang":"he","dir":"rtl","start_url":"./","scope":"./","display":"standalone","background_color":"#8ecbf0","theme_color":"#4f9bd8","icons":[{"src":"https://sergeydragoner.github.io/hakesef/apple-touch-icon.png?i=3","sizes":"180x180","type":"image/png"},{"src":"https://sergeydragoner.github.io/hakesef/coin-192.png","sizes":"192x192","type":"image/png"},{"src":"https://sergeydragoner.github.io/hakesef/coin-512.png","sizes":"512x512","type":"image/png"}]}')
+h=hashlib.sha256(b''.join(open(O+f,'rb').read() for f in('index.html','supabase.js','coin-192.png'))).hexdigest()[:12]
+open(O+'sw.js','w').write("""const V='hk-%s',A=['./','supabase.js','manifest.webmanifest','apple-touch-icon.png','coin-192.png'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(A.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('hk-')&&x!==V&&x!=='hk-fonts').map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET')return;
+ if(/fonts\\.(googleapis|gstatic)\\.com$/.test(u.hostname))return e.respondWith(caches.open('hk-fonts').then(async c=>await c.match(e.request)||fetch(e.request).then(r=>{if(r.ok||r.type==='opaque')c.put(e.request,r.clone());return r})));
+ if(u.origin!==location.origin||/\\/(add\\.html|apple-touch-icon[^/]*\\.png|manifest\\.webmanifest)$/.test(u.pathname))return;
+ if(e.request.mode==='navigate')return e.respondWith((async()=>{const c=await caches.open(V);try{const r=await fetch('./',{cache:'no-cache',signal:AbortSignal.timeout(4000)});if(r.ok){c.put('./',r.clone());return r}}catch{}return await c.match('./')||fetch(e.request)})());
+ e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))});
+"""%h)
+shutil.copy(O+'apple-touch-icon.png',O+'apple-touch-icon-precomposed.png')
+open(O+'add.html','w').write('''<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>הכסף שלי</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png?i=3"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?i=3"><link rel="icon" type="image/png" href="coin-192.png?i=3"><link rel="manifest" href="manifest.webmanifest?v=3">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="הכסף שלי"><meta name="robots" content="noindex">
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:24px;box-sizing:border-box;font:18px/1.6 -apple-system,system-ui,sans-serif;color:#10294d;background:linear-gradient(#8ecbf0,#e3f4fd)}img{width:180px;height:180px;border-radius:40px;box-shadow:0 10px 30px #23527f55}h1{font-size:26px;margin:0}p{margin:0;max-width:300px}</style></head>
+<body><img src="apple-touch-icon.png?i=3" alt="אייקון המטבע"><h1>הכסף שלי</h1><p>כשרואים את המטבע: שיתוף, ואז <b dir="ltr">Add to Home Screen</b></p>
+<script>navigator.serviceWorker&&navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})}).catch(function(){})</script></body></html>''')
+import base64,io,json
+b=io.BytesIO();ic.resize((180,180),Image.LANCZOS).quantize(200,dither=Image.Dither.FLOYDSTEINBERG).convert('RGB').quantize(200).save(b,'PNG',optimize=True)
+DATA='data:image/png;base64,'+base64.b64encode(b.getvalue()).decode()
+man=json.load(open(O+'manifest.webmanifest'));man['icons']=[{"src":DATA,"sizes":"180x180","type":"image/png","purpose":"any"}]+[x|{"purpose":"any"} for x in man['icons'][1:]]
+man['id']='./?app=2'
+json.dump(man,open(O+'app.webmanifest','w'),ensure_ascii=False)
+for f in('index.html','add.html'):
+    t=open(O+f).read()
+    t=re.sub(r'<link rel="apple-touch-icon"[^>]*>','',t);t=re.sub(r'<link rel="manifest"[^>]*>','<link rel="apple-touch-icon" sizes="180x180" href="'+DATA+'"><link rel="manifest" href="app.webmanifest">',t)
+    assert t.count(DATA)==1;open(O+f,'w').write(t)
+w=open(O+'sw.js').read().replace("'manifest.webmanifest'","'app.webmanifest'").replace('manifest\\.webmanifest)','app\\.webmanifest)')
+w=re.sub(r"hk-[0-9a-f]{12}",'hk-'+hashlib.sha256(open(O+'index.html','rb').read()+open(O+'supabase.js','rb').read()).hexdigest()[:12],w);open(O+'sw.js','w').write(w)
+os.remove(O+'manifest.webmanifest');print('icon bytes',len(DATA))
+open(O+'.nojekyll','w').write('')
+bad=[w for w in('service_role','sb_secret') if w in s]
+print('ok',len(s),h,'secrets:',bad)

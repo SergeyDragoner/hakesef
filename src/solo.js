@@ -1,0 +1,63 @@
+/* שכבת נתונים עצמאית: Supabase + עותק במכשיר, כך שהאפליקציה נפתחת ורושמת גם בלי אינטרנט */
+const SOLO=(()=>{
+const URL_='https://wgkjwykiooblynunrdlj.supabase.co',KEY='sb_publishable_Yi4GH1q4mE8rppm4CeBLUg_T-PX8s7X';
+const COLS=['shifts','expenses','fixed','meta','inbox'],ls=window.localStorage,rd=(k,d)=>{try{return JSON.parse(ls.getItem(k))??d}catch{return d}},wr=(k,v)=>{try{ls.setItem(k,JSON.stringify(v))}catch{}};
+const sb=(window.SBMOCK||window.supabase).createClient(URL_,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'hk-auth'}});
+const blank=()=>Object.fromEntries(COLS.map(c=>[c,{}]));
+let D={...blank(),...rd('hk-data',{})},Q=rd('hk-queue',[]),L={},gen=0,busy=false,state='',email='',chan=null,lastPull=0,open_,opened=new Promise(r=>open_=r);
+const fire=c=>L[c]?.({docs:Object.entries(D[c]).map(([id,d])=>({id,data:()=>structuredClone(d)})),metadata:{fromCache:false}});
+const keep=()=>{wr('hk-data',D);wr('hk-queue',Q)};
+const put=(c,id,d)=>{if(!D[c])return;if(d)D[c][id]=d;else delete D[c][id]};
+const setState=t=>{state=t;const e=document.getElementById('solost');if(e)e.textContent=stText()};
+const stText=()=>Q.length?`${Q.length===1?'שינוי אחד מחכה':Q.length+' שינויים מחכים'} לשמירה, יישמר כשיהיה חיבור`:state==='off'?'אין חיבור כרגע. מוצג העותק שבטלפון':state==='ok'?'הכל שמור ומעודכן':'מתחבר…';
+async function flush(){if(busy)return;busy=true;try{while(Q.length){const o=Q[0];let r;
+  try{r=o.d?await sb.from('docs').upsert({col:o.c,id:o.i,data:o.d}):await sb.from('docs').delete().eq('col',o.c).eq('id',o.i)}catch(e){r={error:e,status:0}}
+  if(r.error){const s=r.status||0;if(s===400||s===409||s===422){Q=Q.filter(x=>x!==o);keep();toast('שינוי אחד לא נשמר. נסה שוב');gen++;pull(true);continue}setState('off');return}
+  gen++;Q=Q.filter(x=>x!==o);keep();setState('ok')}}finally{busy=false}}
+function write(c,id,d){gen++;d=d?JSON.parse(JSON.stringify(d)):null;put(c,id,d);Q=Q.filter((x,n)=>!(x.c===c&&x.i===id&&!(busy&&n===0)));Q.push({c,i:id,d});keep();fire(c);setState(state);flush()}
+async function pull(force){if(!force&&Date.now()-lastPull<4000)return;lastPull=Date.now();const g=gen,N=blank();let from=0;
+  for(;;){let r;try{r=await sb.from('docs').select('col,id,data').order('col').order('id').range(from,from+999)}catch(e){r={error:e}}
+    if(r.error){setState('off');return false}for(const x of r.data)if(N[x.col])N[x.col][x.id]=x.data;if(r.data.length<1000)break;from+=1000}
+  if(g!==gen){setTimeout(()=>pull(true),600);return true}
+  const old=D;D=N;for(const o of Q)put(o.c,o.i,o.d);keep();for(const c of COLS)if(JSON.stringify(old[c])!==JSON.stringify(D[c]))fire(c);setState('ok');return true}
+function live(){chan?.unsubscribe?.();chan=sb.channel('docs').on('postgres_changes',{event:'*',schema:'public',table:'docs'},p=>{const n=p.eventType==='DELETE'?p.old:p.new;if(!n?.col||!D[n.col]||Q.some(o=>o.c===n.col&&o.i===n.id))return;gen++;const d=p.eventType==='DELETE'?null:n.data;if(JSON.stringify(D[n.col][n.id]??null)===JSON.stringify(d))return;put(n.col,n.id,d);keep();fire(n.col)}).subscribe(s=>{if(s==='SUBSCRIBED')pull(true)})}
+async function start(){document.getElementById('gate')?.remove();if(Object.values(D).some(c=>Object.keys(c).length))open_(true);const r=await sb.auth.getSession().catch(()=>null);email=r?.data?.session?.user?.email||email;await flush();await pull(true);open_(true);live()}
+const api={collection:c=>({onSnapshot(f){L[c]=f;setTimeout(()=>fire(c),0);return()=>delete L[c]}}),doc:p=>{const i=p.indexOf('/'),c=p.slice(0,i),id=p.slice(i+1);return{set:async d=>write(c,id,d),delete:async()=>write(c,id,null)}}};
+window.claude={use:async n=>n==='db'?(await opened,api):null};
+
+/* כניסה */
+const MSG={code:'הקוד לא נכון, פג תוקף או כבר נוצל.',password:'הסיסמה צריכה להיות לפחות 6 ספרות, ולא קלה מדי.',input:'בדוק את הקוד ואת המייל.',server:'משהו השתבש. נסה שוב עוד רגע.',net:'אין חיבור לאינטרנט. נסה שוב.',bad:'המייל או הסיסמה לא נכונים.'};
+function gate(join){let g=document.getElementById('gate');if(!g){g=document.createElement('div');g.id='gate';document.body.append(g)}
+ g.innerHTML=`<form class="card"><img src="coin-192.png" alt="" width="84" height="84"><h1>הכסף שלי</h1><p class="mute">${join?'כניסה ראשונה, או סיסמה חדשה, עם קוד הזמנה':'כניסה לחשבון'}</p>
+ ${join?'<label>קוד הזמנה<input name="code" required autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr"></label>':''}
+ <label>מייל<input name="email" type="email" required autocomplete="username" dir="ltr"></label><label>${join?'סיסמה חדשה (לפחות 6 ספרות)':'סיסמה'}<input name="password" type="password" inputmode="numeric" required minlength="6" autocomplete="${join?'new-password':'current-password'}" dir="ltr"></label><button type="button" class="kb">הסיסמה עם אותיות? למקלדת רגילה</button>
+ <p class="red" role="alert"></p><button class="btn big">${join?'יצירת חשבון וכניסה':'כניסה'}</button><button type="button" class="btn soft">${join?'כבר יש לי חשבון':'יש לי קוד הזמנה'}</button></form>`;
+ const f=g.firstChild,pw=f.querySelector('[name=password]'),kb=f.querySelector('.kb');kb.onclick=()=>{const n=pw.inputMode==='numeric';pw.inputMode=n?'text':'numeric';kb.textContent=n?'למקלדת מספרים':'הסיסמה עם אותיות? למקלדת רגילה';pw.blur();setTimeout(()=>pw.focus(),30)};const er=f.querySelector('.red'),bt=f.querySelector('.big');f.querySelector('.soft').onclick=()=>gate(!join);
+ f.onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f));er.textContent='';if(join&&(/^(.)\1+$/.test(v.password)||'01234567890123456789 98765432109876543210'.includes(v.password))){er.textContent='זו סיסמה קלה מדי לניחוש. בחר רצף אחר.';return}bt.disabled=true;let bad='';
+  try{if(join){const r=await fetch(URL_+'/functions/v1/join',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify(v)});if(!r.ok)bad=(await r.json().catch(()=>({}))).error||'server'}
+   if(!bad){const r=await sb.auth.signInWithPassword({email:v.email.trim(),password:v.password});if(r.error)bad=r.error.status===400?'bad':r.error.status?'server':'net'}}catch{bad='net'}
+  bt.disabled=false;if(bad){er.textContent=MSG[bad]||MSG.server;return}bye=false;start()}}
+let bye=false;
+sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&!bye){bye=true;setTimeout(()=>gate(false),0)}});
+function boot0(){if(ls.getItem('hk-auth'))start();else gate(true)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ls.getItem('hk-auth')){flush().then(()=>pull())}});
+addEventListener('online',()=>flush().then(()=>pull(true)));setInterval(()=>{if(Q.length&&!document.hidden)flush()},20000);
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+document.readyState==='loading'?addEventListener('DOMContentLoaded',boot0):boot0();
+
+/* חשבון, גיבוי והזמנה */
+const card=()=>`<section class="card"><h2>החשבון והגיבוי</h2><p class="mute" style="margin-top:6px"><span dir="ltr">${esc(email)}</span></p><p class="sum" id="solost">${stText()}</p><div class="acts" style="margin-top:10px"><button class="btn" data-a="solo-backup">גיבוי לקובץ</button><button class="btn soft" data-a="solo-restore">שחזור מגיבוי</button></div><div class="acts" style="margin-top:10px"><button class="btn soft" data-a="solo-invite">קוד הזמנה</button><button class="btn soft" data-a="solo-out">יציאה</button></div></section>`;
+const box=(h,b,y,fn)=>{const d=document.getElementById('ask');d.innerHTML=`<h2 id="askt" tabindex="-1" autofocus>${h}</h2><div class="what">${b}</div><div class="acts">${y?`<button class="btn soft" id="askn">ביטול</button><button class="btn" id="asky">${y}</button>`:'<button class="btn" id="askn" style="grid-column:1/-1">סגירה</button>'}</div>`;document.getElementById('askn').onclick=()=>d.close();if(y)document.getElementById('asky').onclick=()=>{d.close();fn()};d.open||d.showModal()};
+async function backup(){const t=new Date().toLocaleDateString('sv'),f=new File([JSON.stringify({app:'hakesef',v:1,at:new Date().toISOString(),docs:Object.fromEntries(COLS.filter(c=>c!=='inbox').map(c=>[c,D[c]]))})],`hakesef-backup-${t}.json`,{type:'application/json'});
+ if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch{}return}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function restore(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{let j;try{j=JSON.parse(await i.files[0].text())}catch{}
+ const n=c=>Object.keys(j?.docs?.[c]||{}).length;if(!j?.docs||!n('meta'))return toast('זה לא קובץ גיבוי של האפליקציה');
+ box('לשחזר מהגיבוי?',`<b>${n('shifts')} משמרות, ${n('expenses')} הוצאות, ${n('fixed')} שורות קבועות</b><small>מה שיש עכשיו באפליקציה יוחלף במה שבקובץ</small>`,'שחזור',()=>{for(const c of ['shifts','expenses','fixed','meta']){for(const id of Object.keys(D[c]))if(!j.docs[c]?.[id])write(c,id,null);for(const[id,d]of Object.entries(j.docs[c]||{}))if(JSON.stringify(D[c][id])!==JSON.stringify(d))write(c,id,d)}toast('הגיבוי שוחזר')})};i.click()}
+async function invite(){const r=await sb.rpc('new_invite');if(r.error)return toast('לא הצלחתי ליצור קוד. בדוק חיבור');box('קוד הזמנה',`<b class="num" style="font-size:24px;user-select:all;-webkit-user-select:all">${esc(r.data)}</b><small>לשימוש אחד, תקף ל־3 ימים. מי שיש לו את הקוד יכול לראות ולערוך הכל, אז שלח אותו רק למי שאמור להיכנס.</small>`)}
+function out(){box('לצאת מהחשבון?',Q.length?'<b>יש שינויים שעוד לא נשמרו</b><small>אם תצא עכשיו הם יימחקו</small>':'<b>הנתונים נשארים שמורים</b><small>תצטרך להיכנס שוב עם המייל והסיסמה</small>','יציאה',async()=>{bye=true;await sb.auth.signOut({scope:'local'}).catch(()=>{});for(const k of['hk-data','hk-queue','hk-auth'])ls.removeItem(k);location.reload()})}
+/* אפל פיי: האוטומציה שולחת ישר לכאן */
+async function payKey(pid){const r=await sb.rpc('new_pay_token',{p_person:pid});if(r.error)return toast('לא הצלחתי ליצור מפתח. בדוק חיבור');const sel='style="user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;font-size:15px" dir="ltr"';
+ box('המפתח מוכן',`<small>כתובת</small><b ${sel}>${URL_}/functions/v1/pay</b><small style="margin-top:8px">token</small><b ${sel}>${esc(r.data)}</b><small style="margin-top:8px">המפתח מוצג רק עכשיו. מפתח חדש מבטל את הקודם.</small>`);return true}
+const inbox=()=>Object.entries(D.inbox).map(([id,x])=>{const d=new Date(x.date);return{id,p:x.p,amount:x.amount,name:x.name,ct:x.card,at:isNaN(d)?new Date():d}});
+function act(d){const f={'solo-backup':backup,'solo-restore':restore,'solo-invite':invite,'solo-out':out}[d.a];if(f)f();return!!f}
+return{card,act,payKey,inbox,onInbox:f=>{L.inbox=f;fire('inbox')},_:{D:()=>D,Q:()=>Q,pull,flush}}})();
