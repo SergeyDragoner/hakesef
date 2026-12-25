@@ -19,7 +19,7 @@ i=s.rindex('<script');j=s.index('>',i)+1
 s=s[:i]+'<script src="supabase.js"></script>\n'+s[i:j]+'\n'+s[j:]
 r("$=i=>document.getElementById(i),esc=","$=i=>document.getElementById(i),esc=")
 # storage layer goes in right before loading starts
-r("/* טעינה */",open(R+'solo.js').read()+"\nSOLO.onInbox(()=>{if(ready)paint()});\n/* טעינה */")
+r("/* טעינה */",open(R+'solo.js').read()+"\ncan=SOLO.canEdit;meP=SOLO.me;SOLO.onInbox(()=>{if(ready)paint()});\n/* טעינה */")
 r("$('main').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const d=b.dataset;","$('main').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const d=b.dataset;if(SOLO.act(d))return;")
 # Apple Pay straight from the phone, no mail
 i=s.index("async function apSync(force)");j=s.index("const apNew=()=>{",i)
@@ -29,7 +29,7 @@ const apFill=()=>{apQ=SOLO.inbox().filter(x=>people().some(q=>q.id===x.p)).map(x
 r("const apNew=()=>{const d=PAY().done","const apNew=()=>{apFill();const d=PAY().done")
 r("function apBox(){if(!PAY().on)return'';","function apBox(){")
 i=s.index("const apSetup=()=>{");j=s.index("function apAct(d){",i)
-s=s[:i]+"""const apSetup=()=>SOLO.card()+`<section class="card"><h2>קניות אוטומטיות מאפל פיי</h2><p class="mute" style="margin-top:6px">אחרי כל תשלום האייפון שולח את הקנייה לכאן, והיא מחכה לאישור במסך הקניות. לכל טלפון צריך מפתח משלו.</p><div style="margin-top:8px">${people().map(q=>`<div class="row"><span class="g">${esc(q.name)}<small>${PAY().keys?.[q.id]?'מפתח נוצר':'עוד אין מפתח'}</small></span><button class="btn soft" data-a="apkey" data-id="${esc(q.id)}">${PAY().keys?.[q.id]?'מפתח חדש':'יצירת מפתח'}</button></div>`).join('')}</div></section>`;
+s=s[:i]+"""const apSetup=()=>SOLO.card()+`<section class="card"><h2>קניות אוטומטיות מאפל פיי</h2><p class="mute" style="margin-top:6px">אחרי כל תשלום האייפון שולח את הקנייה לכאן, והיא מחכה לאישור במסך הקניות. לכל טלפון צריך מפתח משלו.</p><div style="margin-top:8px">${mineP().map(q=>`<div class="row"><span class="g">${esc(q.name)}<small>${PAY().keys?.[q.id]?'מפתח נוצר':'עוד אין מפתח'}</small></span><button class="btn soft" data-a="apkey" data-id="${esc(q.id)}">${PAY().keys?.[q.id]?'מפתח חדש':'יצירת מפתח'}</button></div>`).join('')}</div></section>`;
 """+s[j:]
 i=s.index(" if(d.a==='apon'){");j=s.index(" if(d.a==='apall')",i)
 s=s[:i]+" if(d.a==='apkey')return SOLO.payKey(d.id).then(ok=>ok&&savePay({keys:{...PAY().keys,[d.id]:true}}));\n"+s[j:]

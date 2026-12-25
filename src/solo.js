@@ -4,6 +4,7 @@ const URL_='https://wgkjwykiooblynunrdlj.supabase.co',KEY='sb_publishable_Yi4GH1
 const COLS=['shifts','expenses','fixed','meta','inbox'],ls=window.localStorage,rd=(k,d)=>{try{return JSON.parse(ls.getItem(k))??d}catch{return d}},wr=(k,v)=>{try{ls.setItem(k,JSON.stringify(v))}catch{}};
 const sb=(window.SBMOCK||window.supabase).createClient(URL_,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'hk-auth'}});
 const blank=()=>Object.fromEntries(COLS.map(c=>[c,{}]));
+let ME=rd('hk-me',{me:'',claimed:[]});
 let D={...blank(),...rd('hk-data',{})},Q=rd('hk-queue',[]),L={},gen=0,busy=false,state='',email='',chan=null,lastPull=0,open_,opened=new Promise(r=>open_=r);
 const fire=c=>L[c]?.({docs:Object.entries(D[c]).map(([id,d])=>({id,data:()=>structuredClone(d)})),metadata:{fromCache:false}});
 const keep=()=>{wr('hk-data',D);wr('hk-queue',Q)};
@@ -12,21 +13,22 @@ const setState=t=>{state=t;const e=document.getElementById('solost');if(e)e.text
 const stText=()=>Q.length?`${Q.length===1?'שינוי אחד מחכה':Q.length+' שינויים מחכים'} לשמירה, יישמר כשיהיה חיבור`:state==='off'?'אין חיבור כרגע. מוצג העותק שבטלפון':state==='ok'?'הכל שמור ומעודכן':'מתחבר…';
 async function flush(){if(busy)return;busy=true;try{while(Q.length){const o=Q[0];let r;
   try{r=o.d?await sb.from('docs').upsert({col:o.c,id:o.i,data:o.d}):await sb.from('docs').delete().eq('col',o.c).eq('id',o.i)}catch(e){r={error:e,status:0}}
-  if(r.error){const s=r.status||0;if(s===400||s===409||s===422){Q=Q.filter(x=>x!==o);keep();toast('שינוי אחד לא נשמר. נסה שוב');gen++;pull(true);continue}setState('off');return}
+  if(r.error){const s=r.status||0;if(s===400||s===403||s===409||s===422){Q=Q.filter(x=>x!==o);keep();toast('שינוי אחד לא נשמר. נסה שוב');gen++;pull(true);continue}setState('off');return}
   gen++;Q=Q.filter(x=>x!==o);keep();setState('ok')}}finally{busy=false}}
 function write(c,id,d){gen++;d=d?JSON.parse(JSON.stringify(d)):null;put(c,id,d);Q=Q.filter((x,n)=>!(x.c===c&&x.i===id&&!(busy&&n===0)));Q.push({c,i:id,d});keep();fire(c);setState(state);flush()}
-async function pull(force){if(!force&&Date.now()-lastPull<4000)return;lastPull=Date.now();const g=gen,N=blank();let from=0;
+async function who(){const r=await sb.rpc('whoami').catch(()=>null);const w=r?.data;if(!w?.me)return;const n={me:w.me,claimed:w.claimed||[]};if(JSON.stringify(n)!==JSON.stringify(ME)){ME=n;wr('hk-me',ME);fire('meta')}}
+async function pull(force){if(!force&&Date.now()-lastPull<4000)return;lastPull=Date.now();who();const g=gen,N=blank();let from=0;
   for(;;){let r;try{r=await sb.from('docs').select('col,id,data').order('col').order('id').range(from,from+999)}catch(e){r={error:e}}
     if(r.error){setState('off');return false}for(const x of r.data)if(N[x.col])N[x.col][x.id]=x.data;if(r.data.length<1000)break;from+=1000}
   if(g!==gen){setTimeout(()=>pull(true),600);return true}
   const old=D;D=N;for(const o of Q)put(o.c,o.i,o.d);keep();for(const c of COLS)if(JSON.stringify(old[c])!==JSON.stringify(D[c]))fire(c);setState('ok');return true}
 function live(){chan?.unsubscribe?.();chan=sb.channel('docs').on('postgres_changes',{event:'*',schema:'public',table:'docs'},p=>{const n=p.eventType==='DELETE'?p.old:p.new;if(!n?.col||!D[n.col]||Q.some(o=>o.c===n.col&&o.i===n.id))return;gen++;const d=p.eventType==='DELETE'?null:n.data;if(JSON.stringify(D[n.col][n.id]??null)===JSON.stringify(d))return;put(n.col,n.id,d);keep();fire(n.col)}).subscribe(s=>{if(s==='SUBSCRIBED')pull(true)})}
-async function start(){document.getElementById('gate')?.remove();if(Object.values(D).some(c=>Object.keys(c).length))open_(true);const r=await sb.auth.getSession().catch(()=>null);email=r?.data?.session?.user?.email||email;await flush();await pull(true);open_(true);live()}
+async function start(){document.getElementById('gate')?.remove();if(Object.values(D).some(c=>Object.keys(c).length))open_(true);const r=await sb.auth.getSession().catch(()=>null);email=r?.data?.session?.user?.email||email;await who();await flush();await pull(true);open_(true);live()}
 const api={collection:c=>({onSnapshot(f){L[c]=f;setTimeout(()=>fire(c),0);return()=>delete L[c]}}),doc:p=>{const i=p.indexOf('/'),c=p.slice(0,i),id=p.slice(i+1);return{set:async d=>write(c,id,d),delete:async()=>write(c,id,null)}}};
 window.claude={use:async n=>n==='db'?(await opened,api):null};
 
 /* כניסה */
-const MSG={code:'הקוד לא נכון, פג תוקף או כבר נוצל.',password:'הסיסמה צריכה להיות לפחות 6 ספרות, ולא קלה מדי.',input:'בדוק את הקוד ואת המייל.',server:'משהו השתבש. נסה שוב עוד רגע.',net:'אין חיבור לאינטרנט. נסה שוב.',bad:'המייל או הסיסמה לא נכונים.'};
+const MSG={code:'הקוד לא נכון, פג תוקף או כבר נוצל.',password:'הסיסמה צריכה להיות לפחות 6 ספרות, ולא קלה מדי.',input:'בדוק את הקוד ואת המייל.',taken:'המייל הזה, או האדם שהקוד שלו, כבר מחובר לחשבון אחר.',server:'משהו השתבש. נסה שוב עוד רגע.',net:'אין חיבור לאינטרנט. נסה שוב.',bad:'המייל או הסיסמה לא נכונים.'};
 function gate(join){let g=document.getElementById('gate');if(!g){g=document.createElement('div');g.id='gate';document.body.append(g)}
  g.innerHTML=`<form class="card"><img src="coin-192.png" alt="" width="84" height="84"><h1>הכסף שלי</h1><p class="mute">${join?'כניסה ראשונה, או סיסמה חדשה, עם קוד הזמנה':'כניסה לחשבון'}</p>
  ${join?'<label>קוד הזמנה<input name="code" required autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr"></label>':''}
@@ -52,12 +54,16 @@ async function backup(){const t=new Date().toLocaleDateString('sv'),f=new File([
  if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch{}return}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 function restore(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{let j;try{j=JSON.parse(await i.files[0].text())}catch{}
  const n=c=>Object.keys(j?.docs?.[c]||{}).length;if(!j?.docs||!n('meta'))return toast('זה לא קובץ גיבוי של האפליקציה');
- box('לשחזר מהגיבוי?',`<b>${n('shifts')} משמרות, ${n('expenses')} הוצאות, ${n('fixed')} שורות קבועות</b><small>מה שיש עכשיו באפליקציה יוחלף במה שבקובץ</small>`,'שחזור',()=>{for(const c of ['shifts','expenses','fixed','meta']){for(const id of Object.keys(D[c]))if(!j.docs[c]?.[id])write(c,id,null);for(const[id,d]of Object.entries(j.docs[c]||{}))if(JSON.stringify(D[c][id])!==JSON.stringify(d))write(c,id,d)}toast('הגיבוי שוחזר')})};i.click()}
-async function invite(){const r=await sb.rpc('new_invite');if(r.error)return toast('לא הצלחתי ליצור קוד. בדוק חיבור');box('קוד הזמנה',`<b class="num" style="font-size:24px;user-select:all;-webkit-user-select:all">${esc(r.data)}</b><small>לשימוש אחד, תקף ל־3 ימים. מי שיש לו את הקוד יכול לראות ולערוך הכל, אז שלח אותו רק למי שאמור להיכנס.</small>`)}
-function out(){box('לצאת מהחשבון?',Q.length?'<b>יש שינויים שעוד לא נשמרו</b><small>אם תצא עכשיו הם יימחקו</small>':'<b>הנתונים נשארים שמורים</b><small>תצטרך להיכנס שוב עם המייל והסיסמה</small>','יציאה',async()=>{bye=true;await sb.auth.signOut({scope:'local'}).catch(()=>{});for(const k of['hk-data','hk-queue','hk-auth'])ls.removeItem(k);location.reload()})}
+ box('לשחזר מהגיבוי?',`<b>${n('shifts')} משמרות, ${n('expenses')} הוצאות, ${n('fixed')} שורות קבועות</b><small>${ME.claimed.length>1?'רק הנתונים שלך יוחלפו במה שבקובץ':'מה שיש עכשיו באפליקציה יוחלף במה שבקובץ'}</small>`,'שחזור',()=>{const ok=(c,id,d)=>!d||canEdit(ownerOf(c,id,d));for(const c of ['meta','shifts','expenses','fixed']){for(const id of Object.keys(D[c]))if(!j.docs[c]?.[id]&&id!=='settings'&&id!=='pay'&&ok(c,id,D[c][id]))write(c,id,null);for(const[id,d]of Object.entries(j.docs[c]||{}))if(JSON.stringify(D[c][id])!==JSON.stringify(d)&&ok(c,id,D[c][id])&&ok(c,id,d))write(c,id,d)}toast('הגיבוי שוחזר')})};i.click()}
+function invite(){const l=people().filter(q=>canEdit(q.id)),one=async pid=>{const q=people().find(x=>x.id===pid),r=await sb.rpc('new_invite',{p_person:pid});if(r.error)return toast('לא הצלחתי ליצור קוד. בדוק חיבור');
+ box('הקוד של '+esc(q.name),`<b class="num" style="font-size:24px;user-select:all;-webkit-user-select:all">${esc(r.data)}</b><small>${pid===ME.me?'לכניסה ממכשיר נוסף עם סיסמה חדשה, באותו מייל.':`מי שנכנס עם הקוד יוכל לערוך רק את הנתונים של ${esc(q.name)}, ולראות את הכל.`} לשימוש אחד, תקף ל־3 ימים.</small>`)};
+ const others=l.filter(q=>q.id!==ME.me);if(!others.length)return box('קוד הזמנה','<b>כל האנשים כבר מחוברים</b><small>כדי להזמין עוד מישהו, הוסף קודם אדם חדש: עבודה, לחיצה על השם, ״אדם חדש״. שכחת סיסמה? אפשר ליצור קוד לעצמך.</small>','קוד לעצמי',()=>one(ME.me));
+ box('למי הקוד?',`<div style="display:grid;gap:8px">${others.map(q=>`<button class="btn soft" style="background:#fff" data-pid="${esc(q.id)}">${esc(q.name)}</button>`).join('')}</div>`);for(const b of document.querySelectorAll('#ask [data-pid]'))b.onclick=()=>{document.getElementById('ask').close();one(b.dataset.pid)}}
+const canEdit=pid=>!pid||pid===ME.me||!ME.claimed.includes(pid);
+function out(){box('לצאת מהחשבון?',Q.length?'<b>יש שינויים שעוד לא נשמרו</b><small>אם תצא עכשיו הם יימחקו</small>':'<b>הנתונים נשארים שמורים</b><small>תצטרך להיכנס שוב עם המייל והסיסמה</small>','יציאה',async()=>{bye=true;await sb.auth.signOut({scope:'local'}).catch(()=>{});for(const k of['hk-data','hk-queue','hk-auth','hk-me','who','scope'])ls.removeItem(k);location.reload()})}
 /* אפל פיי: האוטומציה שולחת ישר לכאן */
 async function payKey(pid){const r=await sb.rpc('new_pay_token',{p_person:pid});if(r.error)return toast('לא הצלחתי ליצור מפתח. בדוק חיבור');const sel='style="user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;font-size:15px" dir="ltr"';
  box('המפתח מוכן',`<small>כתובת</small><b ${sel}>${URL_}/functions/v1/pay</b><small style="margin-top:8px">token</small><b ${sel}>${esc(r.data)}</b><small style="margin-top:8px">המפתח מוצג רק עכשיו. מפתח חדש מבטל את הקודם.</small>`);return true}
 const inbox=()=>Object.entries(D.inbox).map(([id,x])=>{const d=new Date(x.date);return{id,p:x.p,amount:x.amount,name:x.name,ct:x.card,at:isNaN(d)?new Date():d}});
 function act(d){const f={'solo-backup':backup,'solo-restore':restore,'solo-invite':invite,'solo-out':out}[d.a];if(f)f();return!!f}
-return{card,act,payKey,inbox,onInbox:f=>{L.inbox=f;fire('inbox')},_:{D:()=>D,Q:()=>Q,pull,flush}}})();
+return{canEdit,me:()=>ME.me,card,act,payKey,inbox,onInbox:f=>{L.inbox=f;fire('inbox')},_:{D:()=>D,Q:()=>Q,pull,flush}}})();
