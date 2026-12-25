@@ -220,7 +220,7 @@ function pay(m,draft,pid){const ps=people(),me=(pid&&ps.find(p=>p.id===pid))||cu
  for(const[id,s]of Object.entries({...S.shifts,...draft})){const jid=s.job||def;if(!J[jid]||!s.date?.startsWith(m))continue;out.n++;const o=out.jobs[jid]??={min:0,pay:0,reg:0,days:new Set(),extra:0};if(s.kind==='sum')o.extra+=s.days||0;else o.days.add(s.date);
   if(s.kind==='sum'){out.rows[id]={min:s.minutes,pay:s.amount};o.min+=s.minutes;o.pay+=s.amount;o.reg+=s.amount}else(by[jid+'|'+s.date]??=[]).push([id,s])}
  for(const[key,l]of Object.entries(by)){const[jid,d]=key.split('|'),c=J[jid],jo=out.jobs[jid];l.sort((a,b)=>a[1].start.localeCompare(b[1].start));const w=dow(d);let k=0;
-  for(const[id,s]of l){const all=span(s),b=all>=c.brkFrom*60?Math.min(c.brk,all):0,a=mins(s.start);let u=0,rg=0;
+  for(const[id,s]of l){const all=span(s),b=s.brk!=null?Math.min(s.brk,all):all>=c.brkFrom*60?Math.min(c.brk,all):0,a=mins(s.start);let u=0,rg=0;
    for(let t=b;t<all;t++,k++){let p=100;const o=k-c.otAfter*60;
     if(c.otAfter>0&&o>=0)p=c.ot150&&o>=120?150:125;
     if(c.thu&&w===4&&a+t>=900)p=Math.max(p,125);
@@ -498,7 +498,7 @@ $('main').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('i
 $('main').addEventListener('focusout',()=>setTimeout(()=>dirty&&paint()));
 
 /* טפסים */
-const chips=(n,l,v)=>`<div class="chips" role="radiogroup">${l.map(([i,t])=>`<label><input type="radio" name="${n}" value="${esc(i)}" ${i==v?'checked':''}><span>${esc(t)}</span></label>`).join('')}</div>`;
+const chips=(n,l,v)=>`<div class="chips" role="radiogroup">${l.map(([i,t])=>`<label><input type="radio" name="${n}" value="${esc(i)}" ${String(i)===String(v)?'checked':''}><span>${esc(t)}</span></label>`).join('')}</div>`;
 const inp=(n,t,v,x='')=>`<label>${t}<input name="${n}" id="d-${n}" value="${esc(v)}" autocomplete="off" ${x}></label>`,money=(n,t,v)=>inp(n,t,v,'inputmode="decimal" class="huge" placeholder="0"');
 const dText=d=>d?`יום ${DN[dow(d)]}, ${+d.slice(8)} ב${mName(d.slice(0,7))} ${d.slice(0,4)}`:'';
 /* התאריך נעול עד שלוחצים על "שנה", כדי שלא ישתנה בטעות */
@@ -510,13 +510,14 @@ const F={
  shift:{t:'משמרת',full:1,h(s,p,id){const o=(n,ic,t,body)=>`<details class="opt"><summary><span class="ic"><svg viewBox="0 0 24 24"><path d="${ic}"/></svg></span><span class="g"><small>${t}</small><b id="v-${n}"></b></span><svg class="ch" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in">${body}</div></details>`;
   const js=cur().jobs;return `<div class="box">${js.length>1?chips('job',js.map(j=>[j.id,j.name]),(id?jobId(s):jf)||js[0].id):''}${dateF('תאריך',s.date||defDay(),!s.date)}<div class="times"><label><small id="d1"></small>התחלה<input type="time" name="start" id="d-start" required value="${esc(s.start||'07:30')}"></label><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><label><small id="d2"></small>סיום<input type="time" name="end" id="d-end" value="${esc(s.end||'')}"></label></div><button type="button" class="btn soft" id="endnow">סיים עכשיו</button></div>
   ${o('pct','M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01','תעריף',chips('pct',[['','אוטומטי'],['100','100%'],['125','125%'],['150','150%'],['200','200%']],s.pct??'')+'<p class="mute" style="font-size:14px;margin-top:8px">אוטומטי: לפי שעות נוספות, חמישי ושישי כמו בהגדרות.</p>')}
+  ${o('brk','M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 9h1a2.5 2.5 0 0 1 0 5h-1M8 3v2M12 3v2','הפסקה',chips('brk',[['','לפי ההגדרות'],['0','בלי הפסקה'],...[...new Set([15,30,45,60,s.brk||30])].sort((a,b)=>a-b).map(n=>[''+n,n+' ד׳'])],s.brk??''))}
   ${o('bonus','M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-5 0-5-4-2.500-4S12 7 12 7s0-4 2.500-4S17 7 12 7','בונוס',money('bonus','סכום (₪)',s.bonus||''))}
   <button type="button" class="opt" id="dayexp"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></span><span class="g"><small>הוצאות ביום הזה</small><b id="v-exp"></b></span><span style="color:var(--ice);font-weight:600">+ הוסף</span></button>
   ${o('note','M4 5h16v11h-8l-4 4v-4H4zM8 9h8M8 12h5','הערה',inp('note','הערה למשמרת',s.note||'','placeholder="למשל: החלפתי מישהו"'))}`},
-  pack(v,o){return{...o,job:v.job||o.job||cur().jobs[0].id,date:v.date,start:v.start,end:v.end||null,pct:v.pct?+v.pct:null,bonus:r2(num(v.bonus)),note:v.note.trim()}},
+  pack(v,o){return{...o,job:v.job||o.job||cur().jobs[0].id,date:v.date,start:v.start,end:v.end||null,pct:v.pct?+v.pct:null,brk:v.brk?+v.brk:null,bonus:r2(num(v.bonus)),note:v.note.trim()}},
   live(id,o){const v=Object.fromEntries(new FormData($('df')));if(!v.date||!v.start)return;const s=this.pack(v,o),k=id||'new',row=pay(v.date.slice(0,7),{[k]:s}).rows[k],nx=v.end&&v.end<v.start,[y,m,d]=v.date.split('-').map(Number),d2=dstr(new Date(y,m-1,d+(nx?1:0))),day=x=>`יום ${DN[dow(x)]}, ${+x.slice(8)}.${+x.slice(5,7)}`;
    $('d1').textContent=day(v.date);$('d2').textContent=v.end?day(d2):'עדיין במשמרת';$('endnow').hidden=!!v.end||v.date!==today();
-   $('v-pct').textContent=(v.pct?v.pct+'%':'אוטומטי')+' · '+rateAt(cur().jobs.find(j=>j.id===s.job)||{rate:0},v.date.slice(0,7))+' ₪ לשעה';$('v-bonus').innerHTML=nis(s.bonus);$('v-note').textContent=s.note||'אין';
+   $('v-pct').textContent=(v.pct?v.pct+'%':'אוטומטי')+' · '+rateAt(cur().jobs.find(j=>j.id===s.job)||{rate:0},v.date.slice(0,7))+' ₪ לשעה';$('v-brk').textContent=s.brk===0?'בלי הפסקה':(s.brk??row.brk)?(s.brk??row.brk)+' ד׳'+(s.brk==null?' · לפי ההגדרות':''):'לפי ההגדרות';$('v-bonus').innerHTML=nis(s.bonus);$('v-note').textContent=s.note||'אין';
    $('v-exp').innerHTML=nis(Object.values(S.expenses).reduce((a,e)=>a+(e.date===v.date?e.amount:0),0));
    const cl=clash(s,id);$('dsave').disabled=!!cl;$('ft').innerHTML=cl?`<p class="red" role="alert"><b>אי אפשר לרשום את אותן שעות פעמיים</b><br>${esc(clashT(cl))}. שנה את התאריך או את השעות.</p>`:`<span>${dur(row.min)}${row.brk?` · ירדו ${row.brk} ד׳ הפסקה`:''}</span><b>${nis(row.pay)}</b>`},
   init(id,o){$('endnow').onclick=()=>{$('d-end').value=hm(new Date());this.live(id,o)};$('dayexp').onclick=()=>{const f=$('df');if(!f.reportValidity())return;const v=Object.fromEntries(new FormData(f));if(this.s(v,id,o)===false)return;openSheet('exp',undefined,{date:v.date})}},
