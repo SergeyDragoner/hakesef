@@ -26,7 +26,7 @@ function live(){chan?.unsubscribe?.();chan=sb.channel('docs').on('postgres_chang
 const last=()=>rd('hk-last',null);
 function remember(){const q=D.meta[ME.me];if(!q||!email)return;wr('hk-last',{email,name:q.name,img:/^data:image\/jpeg;base64,[\w+/=]+$/.test(q.img||'')?q.img:''})}
 const face_=l=>l?.img?`<img class="me" src="${l.img}" alt="">`:'<img src="coin-192.png" alt="" width="96" height="96">';
-async function start(){document.getElementById('gate')?.remove();topColor();if(Object.values(D).some(c=>Object.keys(c).length))open_(true);const r=await sb.auth.getSession().catch(()=>null);email=r?.data?.session?.user?.email||email;await who();await flush();await pull(true);open_(true);live();remember();offer()}
+async function start(){document.getElementById('gate')?.remove();topColor();if(Object.values(D).some(c=>Object.keys(c).length))open_(true);const r=await sb.auth.getSession().catch(()=>null);email=r?.data?.session?.user?.email||email;await who();await flush();await pull(true);open_(true);live();remember()}
 const api={collection:c=>({onSnapshot(f){L[c]=f;setTimeout(()=>fire(c),0);return()=>delete L[c]}}),doc:p=>{const i=p.indexOf('/'),c=p.slice(0,i),id=p.slice(i+1);return{set:async d=>write(c,id,d),delete:async()=>write(c,id,null)}}};
 window.claude={use:async n=>n==='db'?(await opened,api):null};
 
@@ -46,7 +46,7 @@ let bye=false;
 sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&!bye){bye=true;setTimeout(()=>gate(false),0)}});
 
 /* נעילת מסך עם Face ID: מפתח גישה שנשמר במכשיר, ובדיקה בכל פתיחה ואחרי דקה ברקע */
-const LKEY='hk-lock',GRACE=60000,b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),un64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+ls.removeItem('hk-lock');ls.removeItem('hk-noface');const LKEY='hk-lock2',GRACE=60000,b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),un64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
 let hidAt=0,asking=false;
 const lockOn=()=>!!rd(LKEY,null)?.id&&!!ls.getItem('hk-auth');
 async function mail(){if(!email){const r=await sb.auth.getSession().catch(()=>null);email=r?.data?.session?.user?.email||''}return email}
@@ -70,8 +70,6 @@ function lock(auto){if(!lockOn())return;let d=document.getElementById('lock');if
  if(!d.open)d.showModal();topColor();if(auto)setTimeout(()=>{if(!document.hidden&&document.getElementById('lock'))face()},350)}
 document.addEventListener('visibilitychange',()=>{if(!lockOn()||asking)return;if(document.hidden){if(!document.getElementById('lock')){hidAt=Date.now();lock(false)}}else if(document.getElementById('lock')){if(hidAt&&Date.now()-hidAt<GRACE)unlock();else if(!document.querySelector('#dlg[open]')&&navigator.onLine)location.reload();else lock(true);hidAt=0}});
 function boot0(){if(ls.getItem('hk-auth')){lock(true);start()}else gate(!last())}
-/* הצעה חד־פעמית להפעיל נעילה */
-function offer(){if(lockOn()||rd('hk-noface',0)||document.querySelector('dialog[open]')||!window.PublicKeyCredential)return;PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(ok=>{if(!ok||document.querySelector('dialog[open]'))return;wr('hk-noface',1);box('לפתוח עם Face ID?','<b>בכל כניסה האפליקציה תזהה אותך</b><small>אפשר לשנות בהגדרות ההוצאות</small>','הפעלה',faceOn)}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ls.getItem('hk-auth')){flush().then(()=>pull())}});
 addEventListener('online',()=>flush().then(()=>pull(true)));setInterval(()=>{if(Q.length&&!document.hidden)flush()},20000);
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
