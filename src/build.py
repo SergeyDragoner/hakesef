@@ -2,6 +2,7 @@ import re,hashlib,shutil,os,sys
 sys.path.insert(0,'/home/claude/solo');import splash
 R='/home/claude/solo/';O=R+'site/'
 s=open('/home/claude/app/index.html').read()
+import datetime,zoneinfo;VER=datetime.datetime.now(zoneinfo.ZoneInfo('Asia/Jerusalem')).strftime('%-d.%-m בשעה %H:%M')
 SIZES=[(440,956,3),(430,932,3),(428,926,3),(420,912,3),(414,896,3),(414,896,2),(402,874,3),(393,852,3),(390,844,3),(375,812,3),(375,667,2)]
 START=''.join(f'<link rel="apple-touch-startup-image" media="(device-width:{w}px) and (device-height:{h}px) and (-webkit-device-pixel-ratio:{d}) and (orientation:portrait)" href="start/{w}x{h}x{d}.png">' for w,h,d in SIZES)
 def r(a,b):
@@ -22,7 +23,7 @@ i=s.rindex('<script');j=s.index('>',i)+1
 s=s[:i]+'<script src="supabase.js"></script>\n'+s[i:j]+'\n'+s[j:]
 r("$=i=>document.getElementById(i),esc=","$=i=>document.getElementById(i),esc=")
 # storage layer goes in right before loading starts
-r("/* טעינה */",open(R+'solo.js').read()+"\ncan=SOLO.canEdit;meP=SOLO.me;SOLO.onInbox(()=>{if(ready)paint()});\n/* טעינה */")
+r("/* טעינה */",open(R+'solo.js').read().replace('@@VER@@',VER)+"\ncan=SOLO.canEdit;meP=SOLO.me;SOLO.onInbox(()=>{if(ready)paint()});\n/* טעינה */")
 r("ro=vw&&!can(vw.id);","ro=(SOLO.shut(vw?.id),vw&&!can(vw.id));")
 r("הנתונים של ${esc(vw.name)}</p>`:'')","הנתונים של ${esc(vw.name)}${SOLO.canOpen(vw.id)?'<button class=\"lnk\" data-a=\"solo-open\" data-id=\"'+esc(vw.id)+'\">פתיחה זמנית לעריכה</button>':''}</p>`:SOLO.isOpen(vw?.id)?`<p class=\"card note rob\">העריכה של ${esc(vw.name)} פתוחה<button class=\"lnk\" data-a=\"solo-shut\">נעילה</button></p>`:'')")
 r("$('main').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const d=b.dataset;","$('main').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const d=b.dataset;if(SOLO.act(d))return;")
