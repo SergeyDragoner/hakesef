@@ -72,7 +72,11 @@ document.addEventListener('visibilitychange',()=>{if(!lockOn()||asking)return;if
 function boot0(){if(ls.getItem('hk-auth')){lock(true);start()}else gate(!last())}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ls.getItem('hk-auth')){flush().then(()=>pull())}});
 addEventListener('online',()=>flush().then(()=>pull(true)));setInterval(()=>{if(Q.length&&!document.hidden)flush()},20000);
-if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator&&location.protocol==='https:'){const W=navigator.serviceWorker,had=!!W.controller;let fresh=false,at=0;const go=()=>{fresh=false;try{sessionStorage.setItem('hk-q','1')}catch{}location.reload()};
+ /* האפליקציה נפתחת מהעותק שבטלפון. גרסה חדשה נטענת מאחור: נכנסת מיד אם עוד רואים את מסך הפתיחה, ואחרת כשיוצאים מהאפליקציה */
+ W.register('sw.js').then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-at>6e4){at=Date.now();r.update().catch(()=>{})}})).catch(()=>{});
+ W.addEventListener('controllerchange',()=>{if(!had)return;if(window.hkSp)go();else fresh=true});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&fresh&&!document.querySelector('dialog[open]'))go()})}
 document.readyState==='loading'?addEventListener('DOMContentLoaded',boot0):boot0();
 
 /* האזור של השעון למעלה מקבל את הצבע של מה שנמצא ממש מתחתיו */

@@ -1,6 +1,9 @@
-import re,hashlib,shutil,os
+import re,hashlib,shutil,os,sys
+sys.path.insert(0,'/home/claude/solo');import splash
 R='/home/claude/solo/';O=R+'site/'
 s=open('/home/claude/app/index.html').read()
+SIZES=[(440,956,3),(430,932,3),(428,926,3),(420,912,3),(414,896,3),(414,896,2),(402,874,3),(393,852,3),(390,844,3),(375,812,3),(375,667,2)]
+START=''.join(f'<link rel="apple-touch-startup-image" media="(device-width:{w}px) and (device-height:{h}px) and (-webkit-device-pixel-ratio:{d}) and (orientation:portrait)" href="start/{w}x{h}x{d}.png">' for w,h,d in SIZES)
 def r(a,b):
     global s
     assert s.count(a)==1,(s.count(a),a[:90]); s=s.replace(a,b)
@@ -35,6 +38,10 @@ s=s[:i]+"""const apSetup=()=>SOLO.card()+`<section class="card"><h2>קניות �
 """+s[j:]
 i=s.index(" if(d.a==='apon'){");j=s.index(" if(d.a==='apall')",i)
 s=s[:i]+" if(d.a==='apkey')return SOLO.payKey(d.id).then(ok=>ok&&savePay({keys:{...PAY().keys,[d.id]:true}}));\n"+s[j:]
+# opening screen, first thing in the body, so it paints before the scripts load
+r('</head>\n<body>','<style>'+splash.CSS+'</style>\n'+START+'\n</head>\n<body>\n'+splash.HTML)
+r("done=()=>{ready=true;failed='';paint();","done=()=>{ready=true;failed='';paint();window.hkReady=1;")
+r('&display=swap">','&display=swap" media="print" onload="this.media=\'all\'">')
 open(O+'index.html','w').write(s)
 shutil.copy(R+'node_modules/@supabase/supabase-js/dist/umd/supabase.js',O+'supabase.js')
 from PIL import Image
@@ -48,7 +55,7 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.al
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET')return;
  if(/fonts\\.(googleapis|gstatic)\\.com$/.test(u.hostname))return e.respondWith(caches.open('hk-fonts').then(async c=>await c.match(e.request)||fetch(e.request).then(r=>{if(r.ok||r.type==='opaque')c.put(e.request,r.clone());return r})));
  if(u.origin!==location.origin||/\\/(add\\.html|apple-touch-icon[^/]*\\.png|manifest\\.webmanifest)$/.test(u.pathname))return;
- if(e.request.mode==='navigate')return e.respondWith((async()=>{const c=await caches.open(V);try{const r=await fetch('./',{cache:'no-cache',signal:AbortSignal.timeout(4000)});if(r.ok){c.put('./',r.clone());return r}}catch{}return await c.match('./')||fetch(e.request)})());
+ if(e.request.mode==='navigate')return e.respondWith((async()=>{const c=await caches.open(V);return await c.match('./')||fetch(e.request)})());
  e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))});
 """%h)
 shutil.copy(O+'apple-touch-icon.png',O+'apple-touch-icon-precomposed.png')
@@ -56,7 +63,7 @@ open(O+'add.html','w').write('''<!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><title>הכסף שלי</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.png?i=3"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?i=3"><link rel="icon" type="image/png" href="coin-192.png?i=3"><link rel="manifest" href="manifest.webmanifest?v=3">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="הכסף שלי"><meta name="robots" content="noindex">
-<style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:24px;box-sizing:border-box;font:18px/1.6 -apple-system,system-ui,sans-serif;color:#10294d;background:linear-gradient(#8ecbf0,#e3f4fd)}img{width:180px;height:180px;border-radius:40px;box-shadow:0 10px 30px #23527f55}h1{font-size:26px;margin:0}p{margin:0;max-width:300px}</style></head>
+'''+START+'''<style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:24px;box-sizing:border-box;font:18px/1.6 -apple-system,system-ui,sans-serif;color:#10294d;background:linear-gradient(#8ecbf0,#e3f4fd)}img{width:180px;height:180px;border-radius:40px;box-shadow:0 10px 30px #23527f55}h1{font-size:26px;margin:0}p{margin:0;max-width:300px}</style></head>
 <body><img src="apple-touch-icon.png?i=3" alt="אייקון המטבע"><h1>הכסף שלי</h1><p>כשרואים את המטבע: שיתוף, ואז <b dir="ltr">Add to Home Screen</b></p>
 <script>navigator.serviceWorker&&navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})}).catch(function(){})</script></body></html>''')
 import base64,io,json
