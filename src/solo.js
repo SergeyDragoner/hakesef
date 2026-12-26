@@ -80,9 +80,9 @@ if('serviceWorker'in navigator&&location.protocol==='https:'){const W=navigator.
 document.readyState==='loading'?addEventListener('DOMContentLoaded',boot0):boot0();
 
 /* האזור של השעון למעלה מקבל את הצבע של מה שנמצא ממש מתחתיו */
-const STOP=[[79,155,216],[142,203,240],[191,227,248],[227,244,253]],GR=[211,231,246];let tc='';
+const STOP=[[79,155,216],[142,203,240],[191,227,248],[227,244,253]],GR=[211,231,246];let tc='',tb=0;
 function topColor(){const h=document.getElementById('hero');let c=STOP[0];if(h&&!document.getElementById('gate')&&!document.getElementById('lock')){const H=h.offsetHeight||400,y=Math.max(0,scrollY),P=[0,110,H*.62,H];if(y>=H-40)c=GR;else{let i=0;while(i<2&&y>P[i+1])i++;const k=Math.min(1,(y-P[i])/(P[i+1]-P[i]||1));c=STOP[i].map((v,n)=>Math.round(v+(STOP[i+1][n]-v)*k))}}
- const v=`rgb(${c.join(',')})`;if(v===tc)return;tc=v;document.body.style.backgroundColor=v;document.getElementById('top').style.background=v;document.querySelector('meta[name=theme-color]').content=v}
+ const v=`rgb(${c.join(',')})`;if(v===tc)return;tc=v;document.getElementById('top').style.background=v;clearTimeout(tb);tb=setTimeout(()=>{document.body.style.backgroundColor=v;document.querySelector('meta[name=theme-color]').content=v},140)}
 let tq=0;addEventListener('scroll',()=>{if(!tq)tq=requestAnimationFrame(()=>{tq=0;topColor()})},{passive:true});
 /* חשבון, גיבוי והזמנה */
 const card=()=>`<section class="card"><h2>החשבון והגיבוי</h2><p class="mute" style="margin-top:6px"><span dir="ltr">${esc(email)}</span></p><p class="sum" id="solost">${stText()}</p><div class="acts" style="margin-top:10px"><button class="btn" data-a="solo-backup">גיבוי לקובץ</button><button class="btn soft" data-a="solo-restore">שחזור מגיבוי</button></div><div class="acts" style="margin-top:10px"><button class="btn soft" data-a="solo-invite">קוד הזמנה</button><button class="btn soft" data-a="solo-out">יציאה</button></div></section><section class="card"><h2>נעילה עם Face ID</h2><p class="mute" style="margin-top:6px">${lockOn()?'פועלת. האפליקציה ננעלת בכל פתיחה, ואחרי דקה ברקע.':'האפליקציה תבקש Face ID בכל פתיחה, ואחרי דקה ברקע. צריך להפעיל בכל טלפון בנפרד.'}</p><button class="btn ${lockOn()?'soft':''}" style="width:100%;margin-top:12px" data-a="solo-face">${lockOn()?'כיבוי הנעילה':'הפעלת Face ID'}</button></section>`;
