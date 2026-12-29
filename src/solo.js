@@ -16,13 +16,13 @@ async function flush(){if(busy)return;busy=true;try{while(Q.length){const o=Q[0]
   if(r.error){const s=r.status||0;if(s===400||s===403||s===409||s===422){Q=Q.filter(x=>x!==o);keep();toast('שינוי אחד לא נשמר. נסה שוב');gen++;pull(true);continue}setState('off');return}
   gen++;Q=Q.filter(x=>x!==o);keep();setState('ok')}}finally{busy=false}}
 function write(c,id,d){gen++;d=d?JSON.parse(JSON.stringify(d)):null;put(c,id,d);Q=Q.filter((x,n)=>!(x.c===c&&x.i===id&&!(busy&&n===0)));Q.push({c,i:id,d});keep();fire(c);setState(state);flush()}
-async function who(){let w=null;try{w=(await sb.rpc('whoami')).data}catch{}if(!w?.me)return;const n={me:w.me,claimed:w.claimed||[]};if(JSON.stringify(n)!==JSON.stringify(ME)){ME=n;wr('hk-me',ME);fire('meta')}}
+async function who(){let w=null;try{w=(await sb.rpc('whoami')).data}catch{}if(!w?.me)return;const n={me:w.me,home:w.home||'h1',claimed:w.claimed||[]};if(JSON.stringify(n)!==JSON.stringify(ME)){ME=n;wr('hk-me',ME);fire('meta')}}
 async function pull(force){if(!force&&Date.now()-lastPull<4000)return;lastPull=Date.now();who();const g=gen,N=blank();let from=0;
   for(;;){let r;try{r=await sb.from('docs').select('col,id,data').order('col').order('id').range(from,from+999)}catch(e){r={error:e}}
     if(r.error){setState('off');return false}for(const x of r.data)if(N[x.col])N[x.col][x.id]=x.data;if(r.data.length<1000)break;from+=1000}
   if(g!==gen){setTimeout(()=>pull(true),600);return true}
   const old=D;D=N;for(const o of Q)put(o.c,o.i,o.d);keep();for(const c of COLS)if(JSON.stringify(old[c])!==JSON.stringify(D[c]))fire(c);setState('ok');return true}
-function live(){chan?.unsubscribe?.();chan=sb.channel('docs').on('postgres_changes',{event:'*',schema:'public',table:'docs'},p=>{const n=p.eventType==='DELETE'?p.old:p.new;if(!n?.col||!D[n.col]||Q.some(o=>o.c===n.col&&o.i===n.id))return;gen++;const d=p.eventType==='DELETE'?null:n.data;if(JSON.stringify(D[n.col][n.id]??null)===JSON.stringify(d))return;put(n.col,n.id,d);keep();fire(n.col)}).subscribe(s=>{if(s==='SUBSCRIBED')pull(true)})}
+function live(){chan?.unsubscribe?.();chan=sb.channel('docs').on('postgres_changes',{event:'*',schema:'public',table:'docs'},p=>{const n=p.eventType==='DELETE'?p.old:p.new;/* מחיקה של בית אחר לא נוגעת בנתונים כאן */if(n?.home&&n.home!==(ME.home||'h1'))return;if(!n?.col||!D[n.col]||Q.some(o=>o.c===n.col&&o.i===n.id))return;gen++;const d=p.eventType==='DELETE'?null:n.data;if(JSON.stringify(D[n.col][n.id]??null)===JSON.stringify(d))return;put(n.col,n.id,d);keep();fire(n.col)}).subscribe(s=>{if(s==='SUBSCRIBED')pull(true)})}
 const last=()=>rd('hk-last',null);
 function remember(){const q=D.meta[ME.me];if(!q||!email)return;wr('hk-last',{email,name:q.name,img:/^data:image\/jpeg;base64,[\w+/=]+$/.test(q.img||'')?q.img:''})}
 const face_=l=>l?.img?`<img class="me" src="${l.img}" alt="">`:'<img src="coin-192.png" alt="" width="96" height="96">';
