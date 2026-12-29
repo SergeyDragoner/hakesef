@@ -1,0 +1,121 @@
+0 ש׳~0 ч~0 h
+היי ~Привет, ~Hi 
+הכסף שלי~Мои деньги~My Money
+סיסמה~Пароль~Password
+פנסיה~Пенсия~Pension
+כן~Да~Yes
+יציאה~Выйти~Sign out
+{0} ימים~{0:n|день|дня|дней}~{0:n|day|days}
+{0} פריטים~{0:n|запись|записи|записей}~{0:n|item|items}
+{0} קניות~{0:n|покупка|покупки|покупок}~{0:n|purchase|purchases}
+{0} תשלומים~{0:n|платёж|платежа|платежей}~{0:n|payment|payments}
+{0} עבודות~{0:n|работа|работы|работ}~{0:n|job|jobs}
+{0} שינויים מחכים~{0:n|изменение ждёт|изменения ждут|изменений ждут}~{0:n|change is|changes are} waiting
+{0} בקשות מחכות~{0:n|заявка ждёт|заявки ждут|заявок ждут}~{0:n|request is|requests are} waiting
+המכשיר הזה לא תומך בנעילה עם Face ID~Это устройство не поддерживает блокировку по лицу или отпечатку~This device doesn’t support locking with your face or fingerprint
+הנעילה פועלת. בפתיחה הבאה יתבקש Face ID~Блокировка включена. При следующем открытии понадобится Face ID~The lock is on. Face ID will be asked for next time
+הנעילה לא הופעלה. נסה שוב~Блокировка не включилась. Попробуйте ещё раз~The lock didn’t turn on. Try again
+לכבות את הנעילה?~Выключить блокировку?~Turn off the lock?
+האפליקציה תיפתח בלי Face ID~Приложение будет открываться без Face ID~The app will open without Face ID
+רק במכשיר הזה~Только на этом устройстве~Only on this device
+כיבוי~Выключить~Turn off
+הנעילה כבויה~Блокировка выключена~The lock is off
+לא זיהינו אותך. הכנס סיסמה.~Не удалось вас узнать. Введите пароль.~You weren’t recognised. Enter your password.
+לא זוהה. נסה שוב.~Не распознано. Попробуйте ещё раз.~Not recognised. Try again.
+פתיחה עם Face ID~Открыть с Face ID~Open with Face ID
+כניסה עם סיסמה~Войти с паролем~Sign in with password
+פתיחה~Открыть~Open
+הסיסמה לא נכונה.~Неверный пароль.~Wrong password.
+אין חיבור. נסה Face ID, או סיסמה כשיהיה אינטרנט.~Нет связи. Попробуйте Face ID, а пароль — когда появится интернет.~No connection. Try Face ID, or your password once you’re online.
+אין אפשרות לבדוק עכשיו~Сейчас проверить нельзя~Can’t check right now
+יש גרסה חדשה~Есть новая версия~There’s a new version
+אין אינטרנט כרגע~Сейчас нет интернета~No internet right now
+בודק אם יש גרסה חדשה…~Проверяем новую версию…~Checking for a new version…
+יש לך את הגרסה הכי חדשה~У вас самая новая версия~You have the latest version
+הבדיקה לא הצליחה, נסה שוב~Проверить не удалось, попробуйте ещё раз~The check didn’t work, try again
+פועלת. האפליקציה ננעלת בכל פתיחה, ואחרי דקה ברקע.~Включена. Приложение блокируется при каждом открытии и через минуту в фоне.~On. The app locks each time you open it, and after a minute in the background.
+האפליקציה תבקש Face ID בכל פתיחה, ואחרי דקה ברקע. צריך להפעיל בכל טלפון בנפרד.~Приложение будет просить Face ID при каждом открытии и через минуту в фоне. Включается на каждом телефоне отдельно.~The app will ask for Face ID each time you open it, and after a minute in the background. Turn it on separately on each phone.
+כיבוי הנעילה~Выключить блокировку~Turn off the lock
+הפעלת Face ID~Включить Face ID~Turn on Face ID
+עדכון האפליקציה~Обновление приложения~App update
+בדיקה~Проверить~Check
+הגרסה שלך: {0}~Ваша версия: {0}~Your version: {0}
+החשבון והגיבוי~Аккаунт и копия данных~Account and backup
+גיבוי לקובץ~Сохранить копию~Back up to a file
+שחזור מגיבוי~Восстановить из копии~Restore a backup
+נעילה עם Face ID~Блокировка с Face ID~Lock with Face ID
+זה לא קובץ גיבוי של האפליקציה~Это не файл копии этого приложения~This isn’t a backup file from the app
+לשחזר מהגיבוי?~Восстановить из копии?~Restore from the backup?
+רק הנתונים שלך יוחלפו במה שבקובץ~Только ваши данные заменятся данными из файла~Only your data will be replaced with what’s in the file
+מה שיש עכשיו באפליקציה יוחלף במה שבקובץ~Всё, что сейчас в приложении, заменится данными из файла~What’s in the app now will be replaced with what’s in the file
+{0} משמרות, {1} הוצאות, {2} שורות קבועות~Смены: {0}, расходы: {1}, постоянные строки: {2}~Shifts: {0}, expenses: {1}, fixed lines: {2}
+שחזור~Восстановить~Restore
+הגיבוי שוחזר~Копия восстановлена~The backup was restored
+לא הצלחתי ליצור קוד. בדוק חיבור~Не удалось создать код. Проверьте связь~Couldn’t create a code. Check your connection
+הקוד של ~Код: ~Code for 
+לכניסה ממכשיר נוסף עם סיסמה חדשה, באותו מייל.~Для входа с другого устройства с новым паролем и той же почтой.~To sign in on another device with a new password and the same email.
+מי שנכנס עם הקוד יוכל לערוך רק את הנתונים של {0}, ולראות את הכל.~Кто войдёт с этим кодом, сможет менять только данные «{0}», а видеть всё.~Whoever uses the code can edit only {0}’s data, and see everything.
+{0} לשימוש אחד, תקף ל־3 ימים.~{0} Одноразовый, действует 3 дня.~{0} Single use, valid for 3 days.
+קוד הזמנה~Код приглашения~Invite code
+כל האנשים כבר מחוברים~Все уже подключены~Everyone is already connected
+כדי להזמין עוד מישהו, הוסף קודם אדם חדש: עבודה, לחיצה על השם, ״אדם חדש״. שכחת סיסמה? אפשר ליצור קוד לעצמך.~Чтобы пригласить ещё кого-то, сначала добавьте человека: «Работа», нажмите на имя, «Новый человек». Забыли пароль? Можно создать код для себя.~To invite someone else, first add a new person: Work, tap the name, “New person”. Forgot your password? You can create a code for yourself.
+קוד לעצמי~Код для себя~Code for myself
+למי הקוד?~Для кого код?~Who is the code for?
+לערוך את הנתונים של ~Изменить данные: ~Edit the data of 
+העריכה תיפתח זמנית~Правка откроется на время~Editing opens for now
+היא ננעלת שוב כשעוברים לאדם אחר או יוצאים מהאפליקציה~Она закроется, когда вы перейдёте к другому человеку или выйдете из приложения~It locks again when you switch person or leave the app
+לצאת מהחשבון?~Выйти из аккаунта?~Sign out?
+יש שינויים שעוד לא נשמרו~Есть несохранённые изменения~Some changes aren’t saved yet
+אם תצא עכשיו הם יימחקו~Если выйти сейчас, они пропадут~If you sign out now they’ll be lost
+הנתונים נשארים שמורים~Данные останутся сохранены~Your data stays saved
+תצטרך להיכנס שוב עם המייל והסיסמה~Нужно будет снова войти с телефоном или почтой и паролем~You’ll need to sign in again with your phone or email and password
+לא הצלחתי ליצור מפתח. בדוק חיבור~Не удалось создать ключ. Проверьте связь~Couldn’t create a key. Check your connection
+1. הכתובת~1. Адрес~1. Address
+2. המפתח (token)~2. Ключ (token)~2. Key (token)
+המפתח מוכן~Ключ готов~The key is ready
+העתקה~Копировать~Copy
+המפתח מוצג רק עכשיו. מפתח חדש מבטל את הקודם. לא לשלוח אותו לאף אחד.~Ключ показан только сейчас. Новый ключ отменяет старый. Никому его не отправляйте.~The key is shown only now. A new key cancels the old one. Don’t send it to anyone.
+הועתק~Скопировано~Copied
+לחץ לחיצה ארוכה על הטקסט והעתק~Нажмите и удерживайте текст, чтобы скопировать~Press and hold the text to copy it
+לא הצלחתי להגיע לנתונים עדיין. ממשיך לנסות, בדוק שיש חיבור לאינטרנט.~Пока не удалось получить данные. Пробуем дальше, проверьте интернет.~Couldn’t reach your data yet. Still trying, check your internet connection.
+החיבור לנתונים נותק. סגור ופתח את הדף~Связь с данными прервана. Закройте и откройте приложение~The connection to your data was lost. Close and reopen the app
+אין גישה לנתונים מהחשבון הזה.~У этого аккаунта нет доступа к данным.~This account has no access to the data.
+בקשות הצטרפות~Заявки~Join requests
+אישור~Одобрить~Approve
+דחייה~Отклонить~Decline
+אין בקשות שמחכות.~Новых заявок нет.~No requests waiting.
+חשבונות שאישרת~Одобренные аккаунты~Accounts you approved
+כניסה לחשבון~Войти в аккаунт~Open account
+מי שנדחה ({0})~Отклонённые ({0})~Declined ({0})
+לאשר~Одобрить~Approve
+לא עובדים כרגע~Сейчас не работает~Not working now
+עברית~иврит~Hebrew
+רוסית~русский~Russian
+אנגלית~английский~English
+לאשר את {0}?~Одобрить: {0}?~Approve {0}?
+לדחות את {0}?~Отклонить: {0}?~Decline {0}?
+ייפתח חשבון נפרד, ולא רואים ממנו שום דבר שלך~Откроется отдельный аккаунт, из него не видно ничего вашего~A separate account opens, and nothing of yours is visible from it
+ או של מי שאיתך בבית.~ и ваших домашних.~ or of the people in your home.
+החשבון לא ייפתח. אפשר לאשר גם אחר כך.~Аккаунт не откроется. Одобрить можно и позже.~The account won’t open. You can approve it later too.
+לא הצלחתי. בדוק חיבור ונסה שוב~Не получилось. Проверьте связь и попробуйте ещё раз~That didn’t work. Check your connection and try again
+{0}: אושר, אפשר להיכנס~{0}: одобрено, можно входить~{0}: approved, they can come in
+{0}: הבקשה נדחתה~{0}: заявка отклонена~{0}: request declined
+הבקשה כבר לא קיימת~Этой заявки уже нет~That request no longer exists
+בקשה חדשה: {0}~Новая заявка: {0}~New request: {0}
+{0} בקשות חדשות~Новых заявок: {0}~{0} new requests
+לצפייה~Открыть~View
+בקשה אחת מחכה~1 заявка ждёт~1 request is waiting
+הגדרות, {0} לאישור~Настройки, {0} одобрения~Settings, {0} for approval
+בחשבון של~В аккаунте:~In the account of
+חזרה אליי~К себе~Back to mine
+להיכנס לחשבון של {0}?~Войти в аккаунт: {0}?~Open {0}’s account?
+כל תיקון נשמר ישר בחשבון הזה~Каждое изменение сразу сохраняется в этом аккаунте~Every change is saved straight to this account
+כדי לחזור לחשבון שלך לוחצים על ״חזרה אליי״ למעלה, או סוגרים את האפליקציה.~Чтобы вернуться, нажмите «К себе» вверху или закройте приложение.~To go back, tap “Back to mine” at the top or close the app.
+כניסה~Войти~Enter
+יש תיקון שעוד לא נשמר~Есть несохранённое изменение~A change isn’t saved yet
+אין חיבור לשרת כרגע~Сейчас нет связи с сервером~No connection to the server right now
+אם תחזור עכשיו התיקון האחרון יאבד~Если вернуться сейчас, последнее изменение пропадёт~If you go back now the last change will be lost
+לחזור בכל זאת~Всё равно вернуться~Go back anyway
+{0} חיובים קבועים~{0:n|постоянный платёж|постоянных платежа|постоянных платежей}~{0:n|fixed charge|fixed charges}
+שם פרטי~Имя~First name
+עכשיו ~Сейчас ~Now 

@@ -1,0 +1,523 @@
+0~ч~h
+1~мин~min
+2~Январь~January
+3~Февраль~February
+4~Март~March
+5~Апрель~April
+6~Май~May
+7~Июнь~June
+8~Июль~July
+9~Август~August
+10~Сентябрь~September
+11~Октябрь~October
+12~Ноябрь~November
+13~Декабрь~December
+14~Вс~Sun
+15~Пн~Mon
+16~Вт~Tue
+17~Ср~Wed
+18~Чт~Thu
+19~Пт~Fri
+20~Сб~Sat
+21~Продукты~Groceries
+22~Машина~Cars
+23~Покупки~Shopping
+24~Аптека~Pharmacy
+25~Кафе и еда вне дома~Eating out
+26~Кредитная карта~Credit card
+27~Дебетовая карта~Debit card
+28~Наличные~Cash
+29~Сколько приходит~Money coming in
+30~Жильё~Housing
+31~Еда и текущие покупки~Living and everyday shopping
+32~Спорт~Fitness
+33~Подписки~Digital subscriptions
+34~Транспорт и машина~Travel and car
+35~Кредиты и долги~Loans and repayments
+36~раз в месяц~monthly
+37~раз в два месяца~every two months
+38~раз в год~yearly
+39~Моя работа~My job
+40~другому человеку~someone else
+41~Это принадлежит: {0}. Можно смотреть, но не менять~This belongs to {0}. You can look, but not edit
+42~Я~Me
+43~до~to
+44~, ещё идёт~, still open
+45~Смена уже записана: {0}.{1}, {2}{3}~A shift is already saved for {0}.{1}, {2}{3}
+46~неизвестно~unknown
+47~~
+48~спишется с карты: {0}{1:g}~card charge on {0}{1}
+49~Списания с карты за {0:l} ещё не внесены~Card charges for {0} aren’t updated yet
+50~Ещё ожидается~Still expected
+51~1 день~1 day
+53~до конца месяца~by the end of the month
+54~Зарплата: ~Pay: 
+55~По сменам, записанным до сих пор~From the shifts recorded so far
+56~По сумме, которую вы записали в постоянных~From the net amount you entered under Fixed
+57~Карта ~Card 
+58~Разово, ~One time, 
+59~платёж в месяц~monthly repayment
+60~{0:n|платёж|платежа|платежей} · после {1:g} останется ₪{2}~{0:n|repayment|repayments} · ₪{2} left after {1}
+61~из ₪{0}, сумма в месяц ещё не выбрана~of ₪{0}, monthly amount not set yet
+62~с {0:g} {1}~starts {0} {1}
+63~ числа~ of the month
+64~картой ~by card 
+65~Минутку, данные ещё загружаются~One moment, your data is still loading
+66~Не удалось сохранить. Проверьте связь и попробуйте ещё раз~Couldn’t save. Check your connection and try again
+67~Удалено~Deleted
+68~Отмена~Cancel
+69~Настройки~Settings
+70~Эта запись с тех пор изменилась, вернуть её нельзя~This item has changed since, so it can’t be restored
+71~Повторено~Done again
+72~Добавление отменено~Addition undone
+73~Возвращено~Restored
+74~Изменение отменено~Change undone
+82~Без названия~No name
+83~Выберите карту~Choose a card
+84~Возможно, уже записано~May already be saved
+85~Оплачено {0}, нужна сумма в шекелях~Paid {0}, needs an amount in shekels
+86~Не добавлять~Don’t add
+87~Добавить~Add
+88~Добавить все ({0})~Add all ({0})
+89~Новое из Apple Pay~New from Apple Pay
+90~Нажмите на название, чтобы изменить перед добавлением.~Tap a name to change it before adding.
+91~Ключ создан~Key created
+92~Ключа пока нет~No key yet
+93~Новый ключ~New key
+94~Создать ключ~Create key
+95~Автоматические покупки из Apple Pay~Automatic purchases from Apple Pay
+96~После каждой оплаты iPhone отправляет покупку сюда, и она ждёт подтверждения на экране покупок. Каждому телефону нужен свой ключ.~After each payment the iPhone sends the purchase here, where it waits for your approval on the Purchases screen. Each phone needs its own key.
+97~Покупки добавлены~Purchases added
+98~Не добавлено~Not added
+99~Добавлено: ~Added: 
+100~Покупка~Purchase
+101~Возврат~Refund
+102~Нет суммы в шекелях~No amount in shekels
+103~В файле нет таблицы с датой, магазином и суммой~No table with date, business and amount was found in the file
+104~В файле нет покупок~No purchases were found in the file
+105~Сначала добавьте кредитную карту в настройках~Add a credit card in Settings first
+106~Это старый файл Excel. Откройте его и сохраните как xlsx или CSV~This is an old Excel file. Open it and save it as xlsx or CSV
+107~Не удалось прочитать файл~Couldn’t read the file
+108~ · {0:n|платёж|платежа|платежей}~ · {0:n|payment|payments}
+109~ · валюта~ · foreign currency
+110~Похоже на {0} из постоянных~Looks like {0} from Fixed
+111~Карта с последними цифрами ~Card ending in 
+112~Какой карты этот файл?~Which card is this file for?
+113~В файле нет новых покупок.~There are no new purchases in the file.
+114~Уже записаны: {0}~Already saved: {0}
+115~Не добавлены: {0}~Not added: {0}
+116~Закрыть без добавления~Close without adding
+117~Импорт из файла~Import from file
+118~Файл читается только на этом устройстве и не сохраняется.~The file is read only on this device and isn’t kept.
+119~Добавить ({0})~Add ({0})
+120~Добавить~Add
+121~{0:n|покупка|покупки|покупок}, {1} ₪~{0:n|purchase|purchases}, {1} ₪
+122~Ничего не выбрано~Nothing selected
+123~Добавлена 1 покупка~1 purchase added
+124~Добавлено: {0:n|покупка|покупки|покупок}~{0:n|purchase|purchases} added
+125~Держите ещё…~Keep holding…
+126~Нужно держать 2 секунды~Hold for 2 seconds
+127~Конец смены: ~Clocked out at 
+128~Смена открыта больше 16 часов. Укажите, когда вы закончили~This shift has been open for over 16 hours. Enter when you finished
+129~ после перерыва {0} мин~ after a {0} min break
+130~Закончить смену?~Clock out?
+131~Ещё нет~Not yet
+132~Да, закончить~Yes, clock out
+133~На руки за {0:l} сейчас~{0} take-home so far
+134~Время смены~Time on shift
+135~из {0}~of {0}
+136~Забыли закончить?~Forgot to clock out?
+137~Смена открыта уже много часов.~The shift has been open for many hours.
+138~Заработано сейчас~Earned so far
+139~после перерыва {0} мин~after a {0} min break
+140~До вычетов~Gross
+141~Текущая ставка~Current rate
+142~ ₪ в час~ ₪ an hour
+143~Сдвиньте влево~Slide left to clock out
+144~Закончить смену, сдвинуть влево~Clock out, slide left
+145~Начало~Started
+146~Изменить~Change
+147~Сейчас не на смене~Not on a shift now
+148~Начать смену, держать 2 секунды~Clock in, hold for 2 seconds
+149~Начать смену~Clock in
+150~Держите 2 секунды~Hold for 2 seconds
+151~Сегодня~Worked today
+152~0 ч~0 h
+153~Забыли отметиться? Добавить вручную~Forgot to clock in? Add by hand
+154~ · до вычетов ~ · gross 
+155~Смен {0:p} пока нет~No shifts in {0} yet
+156~Примерно на руки за {0:l}{1}~Estimated take-home for {0}{1}
+157~Настроим работу: {0}~Let’s set up {0}’s job
+158~Название работы, оплата за час и проезд. Потом можно записывать смены.~Job name, hourly pay and travel. Then you can start recording shifts.
+159~Настроить работу~Set up job
+160~От начисленного до суммы на руки~From gross to take-home
+161~Зарплата: ~Pay: 
+162~Подоходный налог~Income tax
+163~Битуах леуми~National insurance
+164~Медицинское страхование~Health insurance
+165~Пенсия (~Pension (
+166~с обычных часов)~of regular hours)
+167~Другие вычеты~Other deductions
+168~Примерно на руки~Estimated take-home
+169~Смен {0:p} пока нет. Расчёт появится здесь после первой смены.~No shifts in {0} yet. The breakdown appears here after the first shift.
+170~ ₪ в час)~ ₪ an hour)
+171~Из них по 125%~Of which at 125%
+172~Из них по 150%~Of which at 150%
+173~Из них по 200%~Of which at 200%
+174~Бонусы~Bonuses
+175~Проезд~Travel
+176~ ({0:n|день|дня|дней} × {1} ₪)~ ({0:n|day|days} × {1} ₪)
+177~Из чего состоит начисленное~What makes up the gross
+178~Что будет на счёте {0:p}~What happens in the account in {0}
+179~до~to
+180~~
+181~ещё на смене~still on shift
+182~ · перерыв {0} мин~ · {0} min break
+183~ · бонус ~ · bonus 
+184~перерыв {0}~{0} break
+185~сейчас~now
+186~Удалить отметку {0}~Delete the {0} entry
+187~{0}~{0}
+188~всего {0} · {1:n|вход|входа|входов}{2}~{0} in total · {1:n|entry|entries}{2}
+189~Все~All
+190~На смене с ~On shift since 
+191~ · к часам~ · to the clock
+192~В этом месяце смен нет. Нажмите «Начать смену» в начале работы.~No shifts this month. Tap “Clock in” when you start work.
+193~Часы за месяц~Hours this month
+194~Сейчас на счёте~In the account now
+195~Смены~Shifts
+196~Добавить вручную~Add by hand
+197~— ~— 
+198~все ~everyone 
+199~вы вдвоём ~both of you 
+200~Кредитная карта {0}· спишется {1}.{2}~Credit card {0}· charged on {1}.{2}
+201~Списания по картам~Charges by card
+202~Списания с карт {0:p}~Card charges in {0}
+203~ · заграница, списано сразу~ · abroad, charged right away
+204~ · платёж {0} из {1}~ · payment {0} of {1}
+205~+ Добавить строку~+ Add a line
+206~Добавить расход~Add expense
+207~Импорт из файла кредитной компании~Import a card company file
+208~+ Новая категория~+ New category
+209~ — ~ — 
+210~ — все~ — everyone
+211~Самый дорогой месяц: {0}, {1}~Most expensive month: {0}, {1}
+212~Расходов пока нет~No expenses yet
+213~Все расходы{0} {1:p}~Total expenses{0} in {1}
+214~Когда вы добавите расходы, они появятся здесь по категориям.~When you add expenses, they’ll appear here by category.
+215~Расходы по категориям~Expenses by category
+216~Расходы~Expenses
+218~{0}: {1} шекелей~{0}: {1} shekels
+219~Красным: месяц, когда вы потратили больше всего. Нажмите на столбик, чтобы выбрать месяц.~In red: the month you spent the most. Tap a bar to choose that month.
+220~По категориям~By category
+221~По месяцам~By month
+222~Сколько стоят постоянные платежи в {0} году~What fixed costs add up to in {0}
+223~Примерно {0} в месяц~About {0} a month
+224~Сумма~Amount
+225~{0}~{0}
+226~Зарплата: {0}~{0}’s pay
+227~за смены, {0:l}~from {0} shifts
+228~Сумма {0}~Amount {0}
+229~Сумма за два месяца или за год сама делится на месяцы. Счёт с постоянной суммой не нужно записывать ещё и в покупках, чтобы он не посчитался дважды.~Two-month and yearly amounts are split into months automatically. A bill with a fixed amount doesn’t need to be entered under Purchases too, or it would count twice.
+230~Настройки работы~Work settings
+231~С {0:g} {1}: {2} в час~From {0} {1}: {2} an hour
+232~Оплата за час (₪)~Hourly pay (₪)
+233~Проезд за рабочий день (₪)~Travel per work day (₪)
+234~Проезд в месяц (₪)~Travel per month (₪)
+235~Перерыв (минуты)~Break (minutes)
+236~Перерыв вычитается в сменах от (часов)~Break comes off shifts of (hours)
+237~125% после (часов), 0 = нет~125% after (hours), 0 = none
+238~Пенсия (%)~Pension (%)
+239~150% ещё через два часа~150% after two more hours
+240~Четверг после 15:00 по 125%~Thursday after 15:00 at 125%
+241~Пятница: первые два часа 125%, потом 150%~Friday: first two hours 125%, then 150%
+242~Изменить~Edit
+243~Налоговые льготы~Tax credit points
+244~Другие вычеты (₪ в месяц)~Other deductions (₪ a month)
+245~Обычно 2.25 для мужчин и 2.75 для женщин. Точное число есть в расчётном листке. Сумма на руки считается по ставкам 2026 года, это оценка.~Usually 2.25 points for a man and 2.75 for a woman. The exact number is on the payslip. Take-home uses the 2026 tax brackets and is an estimate.
+246~+ Ещё одна работа: {0}~+ Another job for {0}
+247~Настройки расходов~Expense settings
+248~Карты и категории~Cards and categories
+249~Карты~Cards
+250~+ Добавить карту~+ Add a card
+251~День списания с кредитной карты~Day of the month the credit card is charged
+252~Категории расходов~Expense categories
+253~Остальные покупки~Other purchases
+254~Не относятся к постоянным строкам · {0}~Not part of any fixed line · {0}
+255~1 покупка~1 purchase
+257~ · пока нет~ · none yet
+258~заполняется из покупок{0}~filled in from purchases{0}
+259~+ Покупка~+ Purchase
+260~Изменить строку~Edit line
+261~последний платёж~last payment
+262~платёж {0} из {1} · до {2:g} {3}~payment {0} of {1} · until {2} {3}
+263~осталось ~left: 
+264~заканчивается~ending
+265~Активные рассрочки~Active installments
+266~в этом месяце~this month
+267~Другое~Other
+268~платёж {0} из {1} · ~payment {0} of {1} · 
+269~Постоянные~Fixed
+270~платёж {0} из {1}~repayment {0} of {1}
+271~постоянный~fixed
+272~, разделено по месяцам~, split by month
+273~Ожидается на руки: ~Expected take-home: 
+274~На жизнь в месяц: еда, бензин, свет, вода, газ~Living costs a month: food, fuel, electricity, water, gas
+275~Запишите, сколько приходит в месяц, и я посчитаю, сколько можно возвращать.~Enter how much comes in each month to see how much you can repay.
+276~1 платёж~1 payment
+278~Быстрее всего: всё до {0:g} {1}, если откладывать весь остаток.~Fastest: all by {0} {1}, if you set aside everything that’s left.
+279~Возврат: ~Repay: 
+280~{0} в месяц~{0} a month
+281~. {0}, до {1:g} {2}.~. {0}, ending in {1} {2}.
+282~Накопления: ~Savings: 
+283~. На непредвиденное: примерно {0}.{1}~. Set aside for surprises: about {0}.{1}
+284~Установить {0} в месяц~Set {0} a month
+285~При таких суммах на возврат денег не остаётся.~With these amounts there’s nothing left for repayments.
+286~Свободно в месяц, с {0:g}~Free each month, from {0}
+287~План возврата: {0}~Repayment plan: {0}
+288~Половина свободных денег на возврат, четверть в накопления, четверть про запас. Новые крупные покупки уменьшат остаток.~Half of what’s free goes to repayments, a quarter to savings and a quarter is kept aside. New big purchases will reduce it.
+289~На счёте: ~In the account of 
+290~На двух счетах~In both accounts
+291~двух~both
+292~всех~all
+293~На счёте~In the account
+294~Вместе с накоплениями: {0}~With savings: {0}
+295~{0} сейчас~{0} now
+296~без даты~no date
+297~из них ~including 
+298~ постоянные расходы~ in fixed costs
+299~Остаток сейчас~Balance now
+300~обновлено ~updated 
+301~Нажмите, чтобы записать остаток~Tap to enter the balance
+302~Обновить~Update
+303~Накоплений пока нет.~No savings yet.
+304~Всего накоплений~Total savings
+305~+ Добавить накопления~+ Add savings
+306~, покупки и постоянные платежи~, purchases and fixed charges
+307~Прямо со счёта~Straight from the account
+308~Пока не записано, что списывается.~Nothing going out has been entered yet.
+309~~
+310~{0}: не хватит примерно {1}~{0}: short by about {1}
+311~На банковском счёте~In the bank account
+312~Накопления~Savings
+313~Спишется {0:p}~Going out in {0}
+314~Карты, аренда и постоянные платежи~Cards, rent and fixed charges
+315~Кредитные карты~Credit cards
+316~Кредитные карты: вместе~Credit cards: both of you
+317~вместе~both of you
+318~все~everyone
+319~и ещё прямо со счёта~and straight from the account
+320~Покупки не по кредитной карте~Purchases not on a credit card
+321~{0}, {1:l}~{0}, {1}
+322~Всего спишется {0:p}~Total going out in {0}
+323~Зарплата~My pay
+324~Покупки~Purchases
+325~Графики~Charts
+326~Счёт~Account
+327~Работа ещё не указана~No job set up yet
+328~выбран~selected
+329~Кто работает?~Who’s working?
+330~+ Работа: {0}~+ Job for {0}
+331~+ Новый человек~+ New person
+332~Фото и данные: {0}~{0}’s photo and details
+333~Закрыть~Close
+334~Общее~Shared
+335~ и ~ and 
+336~Общее · {0}~Shared · {0}
+338~">Открыть на время для правки~">Open for editing for now
+339~Только просмотр · данные: {0}{1}~View only · {0}’s data{1}
+340~Правка открыта: {0}~Editing is open for {0}
+341~Закрыть правку~Lock
+342~Общий итог на двоих~Summary for both of you
+343~Чтобы добавить или изменить, выберите имя вверху~To add or edit, choose a name at the top
+344~Только просмотр: записи здесь не сохраняются.~View only: what you enter here won’t be saved.
+345~Категория~Category
+346~{0}, {1} {2:g} {3}~{0}, {1} {2} {3}
+347~Изменить~Change
+348~Смена~Shift
+349~Дата~Date
+350~Ставка~Rate
+351~Автоматически~Automatic
+352~Автоматически: сверхурочные, четверг и пятница как в настройках.~Automatic: overtime, Thursday and Friday as in Settings.
+353~Перерыв~Break
+354~Как в настройках~As in Settings
+355~Без перерыва~No break
+356~Бонус~Bonus
+357~Сумма (₪)~Amount (₪)
+358~Заметка~Note
+359~Заметка к смене~Shift note
+360~placeholder="Например: подмена"~placeholder="For example: covered for someone"
+361~Начало~Start
+362~Конец~End
+363~Закончить сейчас~End now
+364~Расходы за этот день~Expenses on this day
+365~+ Добавить~+ Add
+366~{0}, {1}.{2}~{0}, {1}.{2}
+367~ · как в настройках~ · as in Settings
+368~Нет~None
+369~Нельзя записать одни и те же часы дважды~The same hours can’t be saved twice
+370~{0}. Измените дату или время.~{0}. Change the date or the hours.
+371~ · минус {0} мин перерыва~ · {0} min break taken off
+372~Итог~Summary
+373~До даты~Up to date
+374~Часы~Hours
+375~Минуты~Minutes
+376~Сумма без проезда (₪)~Amount without travel (₪)
+377~Сколько рабочих дней (для проезда)~Number of work days (for travel)
+378~Изменить расход~Edit expense
+379~Новый расход~New expense
+380~Сколько?~How much?
+381~Сегодня~Today
+382~Вчера~Yesterday
+383~Дата покупки~Purchase date
+384~На что?~What for?
+385~placeholder="Например: Шуферсаль"~placeholder="For example: Shufersal"
+386~Кто платил?~Who paid?
+387~Рассрочка~Installments
+388~Заграница~Abroad
+389~Изменение или удаление касается всех платежей этой покупки.~Changing or deleting applies to every payment of this purchase.
+390~Как платили?~How did you pay?
+391~Покупка за границей сразу списывается со счёта и не входит в ежемесячное списание.~A purchase abroad leaves the bank account right away and isn’t part of the monthly charge.
+392~Больше платежей~One more payment
+393~Число платежей~Number of payments
+394~Меньше платежей~One payment fewer
+395~На что именно?~What exactly?
+396~Что-то другое~Something else
+397~{0:n|платёж|платежа|платежей} по {1}~{0:n|payment|payments} of {1}
+398~с {0:g} {1} до {2:g} {3}~from {0} {1} to {2} {3}
+399~Запишите полную сумму выше~Enter the full amount above
+400~Введите сумму~Enter an amount
+401~Постоянная строка~Fixed line
+402~Название~Name
+403~Как узнаём сумму?~How is the amount set?
+404~Постоянная сумма~Fixed amount
+405~Из покупок~Filled in from purchases
+406~В какой категории эти покупки?~Which category are the purchases in?
+407~Когда добавляете покупку в этой категории, можно выбрать эту строку, и сумма прибавится сюда сама.~When you add a purchase in this category you can choose this line, and the amount is added here by itself.
+408~Сколько всего нужно вернуть? (₪)~How much is there to repay in total? (₪)
+409~На чей счёт?~Whose account?
+410~Как списывается?~How is it paid?
+411~Со счёта: ~From the account of 
+412~Какого числа? (необязательно)~Which day of the month? (optional)
+413~В каком месяце следующий платёж?~Which month is the next payment?
+414~Начиная с месяца (необязательно)~Starting from month (optional)
+415~placeholder="Например: чек"~placeholder="For example: cheque"
+416~Человек~Person
+417~Сменить фото~Change photo
+418~Выбрать фото~Choose photo
+419~Выбранное фото~The chosen photo
+420~Перетащите фото, ползунок меняет размер~Drag to position, slide to zoom
+421~Убрать~Remove
+422~Обычно 2.25 для мужчин и 2.75 для женщин.~Usually 2.25 for a man and 2.75 for a woman.
+423~Какого числа приходит зарплата?~Which day of the month does the pay arrive?
+424~Не удалось открыть фото. Попробуйте другое~Couldn’t open the photo. Try another one
+425~Должен остаться хотя бы один человек~At least one person has to stay
+426~Есть смены, записанные на: ~There are shifts saved for 
+427~. Сначала удалите их~. Delete them first
+428~Работа~Work
+429~Название работы~Job name
+430~required placeholder="Например: название компании"~required placeholder="For example: company name"
+431~Проезд (₪)~Travel (₪)
+432~Сумма в месяц~Monthly sum
+433~За каждый рабочий день~Per work day
+434~Новая оплата за час, если повышают (₪)~New hourly pay, if there’s a raise (₪)
+435~Повышение с месяца~The raise starts in
+436~Перерыв, сверхурочные и пенсию можно изменить потом в настройках.~You can change breaks, overtime and pension later in Settings.
+437~На эту работу записаны смены. Сначала удалите их~There are shifts saved for this job. Delete them first
+438~На какую работу?~Which job?
+439~Вход~Enter
+440~Накопления~Savings
+441~Название накоплений~Savings name
+442~required placeholder="Например: денежный фонд"~required placeholder="For example: money market fund"
+443~Сколько там сейчас? (₪)~How much is in it now? (₪)
+444~Это не меняет остаток на счёте и не считается расходом.~This doesn’t change the account balance and isn’t counted as an expense.
+445~Введите название и сумму~Enter a name and an amount
+446~Сколько сейчас на счёте?~How much is in the account now?
+447~Счёт: {0}~{0}’s account
+448~Остаток (₪)~Balance (₪)
+449~Введите число из приложения банка, даже если оно с минусом. Дальше приложение считает само.~Enter the number shown in your bank’s app, even if it’s negative. The app keeps counting from there.
+450~Категория расходов~Expense category
+451~Название категории~Category name
+452~Карта~Card
+453~Название карты~Card name
+454~Чья карта?~Whose card is it?
+455~До какого числа покупки списываются в том же месяце?~Purchases up to which day are charged in the same month?
+456~0 = любая покупка списывается в следующем месяце. 10 = покупка до 10-го списывается в том же месяце.~0 = every purchase is charged the month after. 10 = a purchase up to the 10th is charged the same month.
+457~Кредитная карта списывается в следующем месяце. Дебетовая сразу уменьшает остаток.~A credit card is charged next month. A debit card comes off the bank balance right away.
+458~смену~the shift
+459~итог~the summary
+460~расход~the expense
+461~постоянную строку~the fixed line
+462~человека~the person
+463~работу~the job
+464~категорию~the category
+465~карту~the card
+466~накопления~the savings
+467~ · ещё идёт~ · still open
+468~Расход~Expense
+469~ · удалятся все платежи: {0}~ · all {0} payments will be deleted
+470~Сами покупки останутся в своей категории~The purchases themselves stay in their category
+471~Все настройки и работы этого человека удалятся~All of this person’s settings and jobs will be deleted
+472~{0} до {1}~{0} to {1}
+473~только эту отметку~only this entry
+474~Вторая отметка за этот день останется.~The other entry that day stays.
+475~Другие отметки за этот день останутся.~The other entries that day stay.
+476~Точно удалить?~Are you sure you want to delete?
+477~Удалить {0}?~Delete {0}?
+478~Нет, оставить~No, keep it
+479~Да, удалить~Yes, delete
+480~ сейчас~ so far
+481~ (вы записали)~ you entered
+482~Зарплаты~Pay
+483~Зарплата~Pay
+484~1 постоянный платёж~1 fixed charge
+485~Постоянные платежи~Fixed charges
+486~Подписки и постоянные платежи~Subscriptions and fixed charges
+487~постоянный, ~fixed, 
+488~Оплачено не кредитной картой~Paid without a credit card
+489~Не входит в большую сумму~Not included in the big amount
+490~В этом месяце списаний с карт нет.~No card charges this month.
+491~Списания с карт {0}.{1}~Charged to the cards on {0}.{1}
+492~Всего спишется~Total charged
+493~На счёте~In the account
+494~В начале, ~At the start of 
+495~Другие доходы~Other income
+496~Аренда и платежи~Rent and charges
+497~Вместе не хватит~Short together
+498~Вместе останется~Left together
+499~Ещё ожидается: {0} ({1})~Still expected for {0} ({1})
+500~Конец {0:g}~End of {0}
+501~Сейчас на счёте~In the account now
+502~На счёте в начале, ~In the account at the start of 
+503~Аренда и платежи со счёта~Rent and charges from the account
+504~Не хватит~Short
+505~Останется~Left
+506~{0} в конце {1:g}~{0} at the end of {1}
+507~Не входит в расчёт выше. День без работы сам уменьшает эту сумму~Not included in the total above. A day without work lowers this by itself
+508~Как это посчитано?~How is this worked out?
+509~Зарплата растёт с каждой записанной сменой. Будущие покупки не учтены.~Pay grows with every shift you record. Purchases you haven’t made yet aren’t included.
+510~Это принадлежит: {0}. Чтобы изменить, выберите имя «{1}» вверху~This belongs to {0}. To edit, choose {1} at the top
+511~Удалить~Delete
+512~Сохранить~Save
+513~Закрыть без сохранения~Close without saving
+514~Здесь есть записанные расходы. Сначала перенесите или удалите их~There are expenses saved under this. Move or delete them first
+515~Должна остаться хотя бы одна~At least one has to stay
+516~Начало смены: ~Clocked in at 
+517~Возврат установлен: ₪~Repayment set to ₪
+518~ в месяц~ a month
+519~Весна~Spring
+520~Лето~Summer
+521~Осень~Autumn
+522~Зима~Winter
+523~Выбрано: ~Stays on 
+524~, пока не выберете другое.~ until you choose another.
+525~Меняется по дате. Сейчас: ~Changes with the date. Now: 
+526~Оформление по сезону~Seasonal look
+527~{0} Выбор действует только на этом телефоне.~{0} The choice applies only to this phone.
+528~Сезон~Season
+529~1 изменение ждёт~1 change is waiting
+531~{0} сохранения, сохранится при появлении связи~{0} to be saved, and will save when you’re back online
+532~Сейчас нет связи. Показана копия с телефона~No connection right now. Showing the copy on this phone
+533~Всё сохранено и обновлено~Everything is saved and up to date
+534~Подключаемся…~Connecting…
+535~Одно изменение не сохранилось. Попробуйте ещё раз~One change wasn’t saved. Try again
