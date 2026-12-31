@@ -123,3 +123,46 @@
 הבחירה היא רק לטלפון הזה.~Выбор действует только на этом телефоне.~The choice applies only to this phone.
 מראה~Вид~Look
 לפי העונה~По сезону~By season
+
+זוכתה במלואה~Возвращено полностью~Fully refunded
+זוכו ₪~Возвращено ₪~Refunded ₪
+זיכוי~Возврат~Refund
+זיכוי אחד~1 возврат~1 refund
+{0} זיכויים~{0:n|возврат|возврата|возвратов}~{0:n|refund|refunds}
+נמחק יחד עם הזיכוי~Удалено вместе с возвратом~Deleted along with its refund
+קיבלתי זיכוי~Мне вернули деньги~I got a refund
+קיבלתי זיכוי על הקנייה הזאת~Мне вернули деньги за эту покупку~I got a refund for this purchase
+הקנייה זוכתה במלואה.~За эту покупку вернули всю сумму.~This purchase was fully refunded.
+עריכת זיכוי~Изменить возврат~Edit refund
+זיכוי חדש~Новый возврат~New refund
+כמה חזר?~Сколько вернули?~How much came back?
+תאריך הזיכוי~Дата возврата~Refund date
+על איזו עסקה?~За какую покупку?~For which purchase?
+על מה היה הזיכוי?~За что возврат?~What was the refund for?
+לאן הכסף חוזר?~Куда вернутся деньги?~Where does the money go back to?
+איך זה חוזר?~Как возвращают?~How does it come back?
+אותו סכום~Та же сумма~Same amount
+ · כבר זוכו ₪~ · уже вернули ₪~ · already refunded ₪
+החלפה~Сменить~Change
+עסקה שלא רשומה כאן~Покупка не записана здесь~Purchase not listed here
+חיפוש עסקה~Поиск покупки~Search purchases
+חיפוש לפי שם או סכום~Поиск по названию или сумме~Search by name or amount
+לא נמצאה עסקה כזאת.~Такая покупка не найдена.~No matching purchase.
+עוד {0}. אפשר לחפש למעלה.~Ещё {0}. Можно найти через поиск выше.~{0} more. Use the search above.
+העסקה לא רשומה כאן~Покупка здесь не записана~The purchase isn’t listed here
+בפעם אחת~Сразу~All at once
+ב־{0} תשלומים~Частями: {0}~In {0} payments
+העסקה הייתה על {0}{1}. הזיכוי לא יכול להיות גדול יותר.~Покупка была на {0}{1}. Возврат не может быть больше.~The purchase was {0}{1}. The refund can’t be larger.
+, וכבר זוכו ~, уже вернули ~, and already refunded is 
+יורד מההוצאות שלך. היתרה בבנק לא משתנה.~Уменьшит ваши расходы. Остаток на счёте не изменится.~Lowers your spending. Your bank balance doesn’t change.
+{0} חוזרים ישר לחשבון בבנק.~{0} вернутся сразу на счёт в банке.~{0} goes straight back to the bank account.
+יורד מהחיוב של {0} ב־{1} תשלומים, מ{2} {3} עד {4} {5}.~Уменьшит списание с карты {0}, частями: {1}, с {2:g} {3} до {4:g} {5}.~Lowers the {0} bill in {1} payments, from {2} {3} to {4} {5}.
+יורד מהחיוב של {0} ב־~Уменьшит списание с карты {0} ~Lowers the {0} bill on 
+רשום כמה חזר~Введите сумму возврата~Enter how much came back
+בחר על איזו עסקה~Выберите покупку~Choose the purchase
+הזיכוי לא יכול להיות לפני הקנייה~Возврат не может быть раньше покупки~The refund can’t be before the purchase
+הזיכוי גדול מהעסקה~Возврат больше покупки~The refund is larger than the purchase
+הזיכוי נרשם~Возврат записан~Refund saved
+את הזיכוי~возврат~the refund
+ · יימחק גם הזיכוי~ · возврат тоже удалится~ · its refund will be deleted too
+עוד יחזרו ~Ещё вернут ~Still to come back 
