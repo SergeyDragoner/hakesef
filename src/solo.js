@@ -15,10 +15,10 @@ const put=(c,id,d)=>{if(!D[c])return;if(d)D[c][id]=d;else delete D[c][id]};
 const setState=t=>{state=t;const e=document.getElementById('solost');if(e)e.textContent=stText()};
 const stText=()=>Q.length?`${Q.length===1?'שינוי אחד מחכה':`${Q.length} שינויים מחכים`} לשמירה, יישמר כשיהיה חיבור`:state==='off'?'אין חיבור כרגע. מוצג העותק שבטלפון':state==='ok'?'הכל שמור ומעודכן':'מתחבר…';
 async function flush(){if(busy)return;busy=true;try{while(Q.length){const o=Q[0];let r;
-  try{r=VIS?await sb.rpc('admin_save',{p_user:VIS.id,p_col:o.c,p_id:o.i,p_data:o.d}):o.d?await sb.from('docs').upsert({col:o.c,id:o.i,data:o.d}):await sb.from('docs').delete().eq('col',o.c).eq('id',o.i)}catch(e){r={error:e,status:0}}
+  try{r=o.m?await sb.rpc('home_fix',{p_id:o.i,p_data:o.d}):VIS?await sb.rpc('admin_save',{p_user:VIS.id,p_col:o.c,p_id:o.i,p_data:o.d}):o.d?await sb.from('docs').upsert({col:o.c,id:o.i,data:o.d}):await sb.from('docs').delete().eq('col',o.c).eq('id',o.i)}catch(e){r={error:e,status:0}}
   if(r.error){const s=r.status||0;if(s===400||s===403||s===409||s===422){Q=Q.filter(x=>x!==o);keep();toast('שינוי אחד לא נשמר. נסה שוב');gen++;pull(true);continue}setState('off');return}
   gen++;Q=Q.filter(x=>x!==o);keep();setState('ok')}}finally{busy=false}}
-function write(c,id,d){gen++;d=d?JSON.parse(JSON.stringify(d)):null;put(c,id,d);Q=Q.filter((x,n)=>!(x.c===c&&x.i===id&&!(busy&&n===0)));Q.push({c,i:id,d});keep();fire(c);setState(state);flush()}
+function write(c,id,d){gen++;d=d?JSON.parse(JSON.stringify(d)):null;/* קנייה של מי שמחובר בעצמו: רק המנהל, ודרך פונקציה שרושמת כל תיקון */const m=!VIS&&ME.admin&&c==='expenses'&&[D[c][id],d].some(x=>x&&!free(ownerOf(c,id,x)))?1:0;put(c,id,d);Q=Q.filter((x,n)=>!(x.c===c&&x.i===id&&!(busy&&n===0)));Q.push(m?{c,i:id,d,m}:{c,i:id,d});keep();fire(c);setState(state);flush()}
 async function who(){if(VIS)return;let w=null;try{w=(await sb.rpc('whoami')).data}catch{}if(!w?.me)return;const n={me:w.me,home:w.home||'h1',claimed:w.claimed||[],admin:!!w.admin,managed:!!w.managed};if(JSON.stringify(n)!==JSON.stringify(ME)){ME=n;wr('hk-me',ME);fire('meta')}}
 async function pull(force){if(!force&&Date.now()-lastPull<4000)return;lastPull=Date.now();who().then(reqPull);const g=gen,N=blank();let from=0;
   for(;;){let r;try{r=VIS?await sb.rpc('admin_docs',{p_user:VIS.id}):await sb.from('docs').select('col,id,data').order('col').order('id').range(from,from+999)}catch(e){r={error:e}}
@@ -109,10 +109,12 @@ function invite(){const l=people().filter(q=>free(q.id)),one=async pid=>{const q
  box('למי הקוד?',`<div style="display:grid;gap:8px">${others.map(q=>`<button class="btn soft" style="background:#fff" data-pid="${esc(q.id)}">${esc(q.name)}</button>`).join('')}</div>`);for(const b of document.querySelectorAll('#ask [data-pid]'))b.onclick=()=>{document.getElementById('ask').close();one(b.dataset.pid)}}
 const free=pid=>!pid||pid===ME.me||!ME.claimed.includes(pid);
 /* הנתונים של אדם אחר תמיד לצפייה בלבד. כל עוד הוא לא התחבר בעצמו אפשר לפתוח אותם זמנית בכוונה */
-let OPEN='';const canEdit=pid=>!!VIS||!pid||pid===(ME.me||people()[0]?.id)||!D.meta[pid]||(pid===OPEN&&free(pid));
-const canOpen=pid=>free(pid)&&!canEdit(pid),shut1=pid=>{if(OPEN&&OPEN!==pid)OPEN=''},isOpen=pid=>!!pid&&pid===OPEN&&free(pid);
-function open1(pid){const q=people().find(x=>x.id===pid);if(q&&canOpen(pid))box('לערוך את הנתונים של '+esc(q.name)+'?','<b>העריכה תיפתח זמנית</b><small>היא ננעלת שוב כשעוברים לאדם אחר או יוצאים מהאפליקציה</small>','פתיחה',()=>{OPEN=pid;fire('meta')})}
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&OPEN){OPEN='';fire('meta')}});
+let OPEN='';const canEdit=pid=>!!VIS||!pid||pid===(ME.me||people()[0]?.id)||!D.meta[pid]||isOpen(pid);
+/* מי שמחובר בעצמו: רק המנהל יכול לפתוח, ורק את מסך הקניות */
+const mayOpen=pid=>free(pid)||(!VIS&&ME.admin&&tab==='exp'),canOpen=pid=>mayOpen(pid)&&!canEdit(pid),shut1=pid=>{if(OPEN&&(OPEN!==pid||!mayOpen(OPEN)))OPEN=''},isOpen=pid=>!!pid&&pid===OPEN&&mayOpen(pid);
+function open1(pid){const q=people().find(x=>x.id===pid);if(q&&canOpen(pid))box('לערוך את הנתונים של '+esc(q.name)+'?',free(pid)?'<b>העריכה תיפתח זמנית</b><small>היא ננעלת שוב כשעוברים לאדם אחר או יוצאים מהאפליקציה</small>':`<b>רק הקניות ייפתחו, זמנית</b><small>כל שינוי נשמר ישר אצל ${esc(q.name)}. זה ננעל שוב כשעוברים למסך או לאדם אחר</small>`,'פתיחה',()=>{OPEN=pid;fire('meta')})}
+/* יציאה קצרה, למשל לאפליקציה של הבנק, לא נועלת באמצע תיקון */
+let hidO=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hidO=Date.now();else if(OPEN&&Date.now()-hidO>18e4){OPEN='';fire('meta')}});
 function out(){box('לצאת מהחשבון?',Q.length?'<b>יש שינויים שעוד לא נשמרו</b><small>אם תצא עכשיו הם יימחקו</small>':'<b>הנתונים נשארים שמורים</b><small>תצטרך להיכנס שוב עם המייל והסיסמה</small>','יציאה',async()=>{bye=true;await sb.auth.signOut({scope:'local'}).catch(()=>{});for(const k of['hk-data','hk-queue','hk-auth','hk-me','hk-uid','hk-req','hk-lock2','hk-undo','who','scope'])ls.removeItem(k);location.reload()})}
 /* בקשות הצטרפות: רק למנהל, והשרת בודק את זה שוב */
 let RQ=[];
@@ -133,4 +135,4 @@ async function payKey(pid){const r=await sb.rpc('new_pay_token',{p_person:pid});
  for(const b of document.querySelectorAll('#ask [data-cp]'))b.onclick=async()=>{try{await navigator.clipboard.writeText(L[b.dataset.cp][1]);b.textContent='הועתק'}catch{b.textContent='לחץ לחיצה ארוכה על הטקסט והעתק'}};return true}
 const inbox=()=>VIS?[]:Object.entries(D.inbox).map(([id,x])=>{const d=new Date(x.date);return{id,p:x.p,amount:x.amount,name:x.name,ct:x.card,at:isNaN(d)?new Date():d}});
 function act(d){const f={'solo-backup':backup,'solo-restore':restore,'solo-invite':invite,'solo-out':out,'solo-open':()=>open1(d.id),'solo-shut':()=>{OPEN='';fire('meta')},'solo-face':lockOn()?faceOff:faceOn,'solo-up':()=>upNow(),'solo-yes':()=>decide(d.id,true),'solo-no':()=>decide(d.id,false),'solo-in':()=>enter(d.id),'solo-lang':()=>{if(!Q.length||navigator.onLine){setLang(d.id);flush().finally(reLang)}else{setLang(d.id);reLang()}}}[d.a];if(f)f();return!!f}
-return{visiting:()=>!!VIS,mng,canEdit,canOpen,isOpen,shut:shut1,open:open1,me:()=>ME.me,reqs,langs,card,act,payKey,inbox,onInbox:f=>{L.inbox=f;fire('inbox')},_:{D:()=>D,Q:()=>Q,pull,flush}}})();
+return{ofOther:pid=>!VIS&&!free(pid),visiting:()=>!!VIS,mng,canEdit,canOpen,isOpen,shut:shut1,open:open1,me:()=>ME.me,reqs,langs,card,act,payKey,inbox,onInbox:f=>{L.inbox=f;fire('inbox')},_:{D:()=>D,Q:()=>Q,pull,flush}}})();

@@ -166,3 +166,18 @@
 את הזיכוי~возврат~the refund
  · יימחק גם הזיכוי~ · возврат тоже удалится~ · its refund will be deleted too
 עוד יחזרו ~Ещё вернут ~Still to come back 
+רק הקניות ייפתחו, זמנית~Откроются только покупки, на время~Only purchases will open, for now
+כל שינוי נשמר ישר אצל {0}. זה ננעל שוב כשעוברים למסך או לאדם אחר~Изменения сразу сохраняются в аккаунте: {0}. Снова закроется, когда вы перейдёте на другой экран или к другому человеку~Changes save straight to {0}’s account. It locks again when you move to another screen or person
+הנחה ₪~Скидка ₪~Discount ₪
+הנחה מהכרטיס~Скидка по карте~Card discount
+בלי~Нет~None
+באחוזים~В процентах~Percent
+בשקלים~В шекелях~Shekels
+גובה ההנחה~Размер скидки~Discount size
+כמה אחוז? למשל 20~Сколько процентов? Например, 20~What percent? For example 20
+כמה שקלים ירדו?~Сколько шекелей сняли?~How many shekels came off?
+ירדו {0}. החיוב בפועל: {1}~Скидка {0}. К списанию: {1}~{0} off. Actually charged: {1}
+ההנחה גדולה מהמחיר~Скидка больше цены~The discount is larger than the price
+כבר נרשם זיכוי גדול מהסכום הזה~Уже записан возврат больше этой суммы~A refund larger than this amount is already recorded
+ · אחרי הנחה~ · со скидкой~ · after discount
+הנחה ₪{0}~Скидка ₪{0}~₪{0} off
