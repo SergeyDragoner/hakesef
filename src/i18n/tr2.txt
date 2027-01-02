@@ -182,3 +182,12 @@
  · אחרי הנחה~ · со скидкой~ · after discount
 הנחה ₪{0}~Скидка ₪{0}~₪{0} off
 החיוב הזה כבר ירד מהחשבון~Это списание уже прошло~This bill has already been charged
+סגירת המינוס · {0}~Покрытие минуса · {0}~Cover the shortfall · {0}
+סגירת המינוס · ~Покрытие минуса · ~Cover the shortfall · 
+סגירת המינוס~Покрытие минуса~Cover the shortfall
+סגירת המינוס מהחשבון של {0}~Покрыть минус со счёта: {0}~Cover the shortfall from {0}’s account
+אם חסר אצל {0} בסוף החודש, החישוב ישלים את זה ממה שנשאר אצל:~Если в конце месяца не хватает ({0}), расчёт покроет это из остатка:~If {0} is short at the end of the month, the calculation covers it from what’s left with:
+אף אחד~Никто~No one
+אצל {0} עוד לא נרשמה יתרה. בלי זה החישוב לא יכלול משכורת שכבר נכנסה.~Остаток на счёте ещё не записан: {0}. Без него расчёт не учтёт зарплату, которая уже пришла.~No balance has been entered for {0} yet. Without it, pay that already came in isn’t counted.
+המינוס ייסגר בסוף כל חודש~Минус будет покрываться в конце каждого месяца~The shortfall will be covered at the end of each month
+המינוס לא ייסגר לבד~Минус больше не покрывается~The shortfall is no longer covered
