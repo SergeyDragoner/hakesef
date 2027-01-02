@@ -181,3 +181,4 @@
 כבר נרשם זיכוי גדול מהסכום הזה~Уже записан возврат больше этой суммы~A refund larger than this amount is already recorded
  · אחרי הנחה~ · со скидкой~ · after discount
 הנחה ₪{0}~Скидка ₪{0}~₪{0} off
+החיוב הזה כבר ירד מהחשבון~Это списание уже прошло~This bill has already been charged

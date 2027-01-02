@@ -311,6 +311,7 @@ const fixYear=(f,y)=>r2(Array.from({length:12},(_,i)=>fixReal(f,y+'-'+p2(i+1))).
 function fore(pid){const t=today(),m=t.slice(0,7),me=people().find(p=>p.id===pid),p=pay(m,null,pid),ds=new Set();let sum=0,n=0,left=0,now=0;
  for(const[id,x]of mine(me)){if(!p.rows[id])continue;if(x.date>=t){if(x.date===t)now=1;continue}sum+=p.rows[id].pay-(x.bonus||0);x.kind?n+=x.days||0:ds.add(x.date)}n+=ds.size;
  for(let d=+t.slice(8)+now,e=new Date(+m.slice(0,4),+m.slice(5),0).getDate();d<=e;d++)if(dow(m+'-'+p2(d))<5)left++;
+ if(!n&&left){const pm=addM(m,-1),q=pay(pm,null,pid),qs=mine(me).filter(([i])=>q.rows[i]),dq=new Set(qs.filter(([,x])=>!x.kind).map(([,x])=>x.date)).size+qs.reduce((a,[,x])=>a+(x.kind?x.days||0:0),0),j0=me.jobs.find(j=>q.jobs[j.id]);if(dq&&q.base&&j0){const k=left/dq*(rateAt(j0,m)/(rateAt(j0,pm)||1)),tr=me.jobs.reduce((a,j)=>a+(q.jobs[j.id]?(j.perDay?j.travel*left:j.travel):0),0);return{net:p.net,est:r2(net(r2(q.base*k+tr),q.pen*k,q.reg*k,me.points,me.extra).net-p.net),left}}}
  if(!n||!left||!p.base)return{net:p.net,est:0,left:0};
  const add=sum/n*left,k=1+add/p.base,tr=me.jobs.reduce((a,j)=>a+(j.perDay&&p.jobs[j.id]?j.travel:0),0)*left;
  return{net:p.net,est:r2(net(r2(p.gross+add+tr),p.pen*k,p.reg*k,me.points,me.extra).net-p.net),left}}
@@ -319,13 +320,13 @@ const estT=l=>{const d=new Set(l.map(e=>e.left));return'עוד צפוי'+(d.size
 /* קבועות בכרטיס שיורדות בחיוב של חודש m: אחרי יום החיתוך זה כבר החיוב של החודש הבא */
 const fixOn=(id,m)=>{const cut=set().cards.find(k=>k.id===id)?.cut||0;return Object.values(S.fixed).filter(f=>f.card===id).map(f=>{const w=f.day&&f.day<=cut?m:addM(m,-1);return{f,w,v:fixReal(f,w)}}).filter(x=>x.v)},fixBill=(id,m)=>fixOn(id,m).reduce((a,x)=>a+x.v,0);
 /* כל מה שנכנס ויורד בחשבון של אדם אחד בחודש m */
-function events(pid,m){const c=set(),out=[],me=people().find(p=>p.id===pid),w=addM(m,-1),now=today().slice(0,7),end=new Date(+m.slice(0,4),+m.slice(5),0).getDate(),at=d=>d?Math.min(end,d):0,add=(day,k,t,s,v,o)=>v&&out.push({day:at(day),k,t,s,v:r2(v),...o});
+function events(pid,m){const c=set(),out=[],me=people().find(p=>p.id===pid),w=addM(m,-1),now=today().slice(0,7),end=new Date(+m.slice(0,4),+m.slice(5),0).getDate(),at=d=>d?Math.min(end,d):0,add=(day,k,t,s,v,o)=>(v||o?.est)&&out.push({day:at(day),k,t,s,v:r2(v),...o});
  if(me.jobs.length){const f=w===now?fore(pid):null,v=f?f.net:w<now?pay(w,null,pid).net:+c.plan?.[pid]||0;add(me.payDay||11,'in','משכורת '+mName(w),w===now?'לפי המשמרות שנרשמו עד עכשיו':w>now?'לפי הנטו שרשמתם בקבועות':'',v,{a:'go',to:'pay',sal:1,cur:w===now,plan:w>now,est:f?.est||0,left:f?.left||0})}
  for(const[id,f]of Object.entries(S.fixed))if(ofP(f)===pid&&!f.card)add(f.day,f.sec==='in'?'in':'bank',f.name,f.every>1?EV[f.every]:'',(f.sec==='in'?1:-1)*fixReal(f,m),{a:'fix',id});
  const ch=charges(m).by;for(const k of c.cards)if(k.type==='credit'&&ofP(k)===pid)add(c.charge,'card','אשראי '+k.name,'',-(ch[k.id]||0)-fixBill(k.id,m),{cid:k.id});
  return out.sort((a,b)=>(a.day||99)-(b.day||99)||(b.v>0)-(a.v>0)||a.v-b.v)}
 /* יתרה רצה מהיום שבו עודכן הבנק ועד סוף חודש m */
-function ledger(pid,m){const b=bankOf(pid),from=b?dstr(new Date(b.at)):today(),fm=from.slice(0,7);let run=bank(pid),open=run;const past=m<fm,near=m<=addM(today().slice(0,7),1),start=run;let ev=[],all=[];
+function ledger(pid,m){const b=bankOf(pid),from=b?dstr(new Date(b.at)):today(),fm=from.slice(0,7);let run=bank(pid),open=run;const past=m<fm,near=m<=nextBill(),start=run;let ev=[],all=[];
  for(let x=past?m:fm;x<=m;x=addM(x,1)){open=run;ev=events(pid,x).filter(e=>past||x>fm||!e.day||e.day>+from.slice(8));for(const e of ev){e.run=run=r2(run+e.v);e.m=x}all.push(...ev)}
  const sum=k=>r2(ev.reduce((a,e)=>a+(k(e)?e.v:0),0));return{near,from:near&&!past?start:open,all:near&&!past?all:ev,open,ev,end:run,past,set:!!b,first:m===fm,card:-sum(e=>e.k==='card'),cash:-sum(e=>e.k==='bank'),low:ev.reduce((a,e)=>!a||e.run<a.run?e:a,null)}}
 const fixSum=(sec,m,pid)=>Object.values(S.fixed).reduce((a,f)=>a+((!pid||ofP(f)===pid)&&(sec?f.sec===sec:f.sec!=='in')?fixAt(f,m):0),0);
@@ -501,9 +502,9 @@ work(only){const p=pay(month),line=(t,v)=>`<div class="ln tot"><span>${t}</span>
  <div class="head" style="margin-top:6px"><h2 style="font-size:21px;font-weight:600">משמרות</h2><button class="btn soft" style="background:#fff" data-a="shift">הוספה ידנית</button></div><div class="wheel" id="wheel">${days.map(l=>l.length>1?many_(l):one_(l[0])).join('')||'<p class="card empty">אין משמרות בחודש הזה. לחץ על ״כניסה למשמרת״ בתחילת העבודה.</p>'}</div>`},
 pay(){return V.work('pay')},
 down(){return downView()},
-exp(){const c=set(),nx=addM(month,1),ch=charges(nx),me=sp(),fxd=Object.fromEntries(c.cards.map(k=>[k.id,r2(fixBill(k.id,nx))])),onC=k=>r2((ch.by[k.id]||0)+fxd[k.id]),used=c.cards.filter(k=>k.type==='credit'&&onC(k)&&(!me||ofP(k)===me.id)),ls=(me?[me]:people()).map(p=>ledger(p.id,nx)),left=nx<=today().slice(0,7)||ls.some(l=>l.past)?null:r2(ls.reduce((a,l)=>a+l.end,0));
+exp(){const c=set(),nx=addM(month,1),ch=charges(nx),me=sp(),fxd=Object.fromEntries(c.cards.map(k=>[k.id,r2(fixBill(k.id,nx))])),onC=k=>r2((ch.by[k.id]||0)+fxd[k.id]),used=c.cards.filter(k=>k.type==='credit'&&onC(k)&&(!me||ofP(k)===me.id)),ls=(me?[me]:people()).map(p=>ledger(p.id,nx)),/* הסיכום נשאר עד שהחיוב יורד בפועל, גם אם החודש כבר התחלף */left=nx<nextBill()||ls.some(l=>l.past)?null:r2(ls.reduce((a,l)=>a+l.end,0));
  const all=r2(used.reduce((a,k)=>a+onC(k),0)),many=people().length>1;
- $('big').innerHTML=`<p class="t">האשראי ${many?me?'של '+esc(me.name)+' ':'של '+(people().length>2?'כולם ':'שניכם '):''}· יורד ב־${c.charge}.${+nx.slice(5)}</p><button class="v vb" id="crd" data-m="${nx}" aria-label="פירוט החיובים לפי כרטיס">${nis(all)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>${left===null?'':sumBox(me?[me]:people(),nx,1)}`;
+ $('big').innerHTML=`<p class="t">האשראי ${many?me?'של '+esc(me.name)+' ':'של '+(people().length>2?'כולם ':'שניכם '):''}· יורד ב־${c.charge}.${+nx.slice(5)}</p><button class="v vb" id="crd" data-m="${nx}" aria-label="פירוט החיובים לפי כרטיס">${nis(all)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>${left===null?all?'<p class="m"><small>החיוב הזה כבר ירד מהחשבון</small></p>':'':sumBox(me?[me]:people(),nx,1)}`;
  return `${apBox()}<button class="btn big" data-a="exp">הוסף הוצאה</button><button class="btn soft rfa" data-a="ref"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4.500 9.500 9 5M4.500 9.500H15a5 5 0 0 1 0 10h-3"/></svg>קיבלתי זיכוי</button><label class="btn soft xl">ייבוא מקובץ של חברת האשראי<input type="file" accept=".xlsx,.xls,.csv,.tsv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" data-xl></label>
  ${used.length?`<section class="card"><h2>חיובי אשראי ב${mName(nx)}</h2><div style="margin-top:8px">${cardDet(nx,me)}</div></section>`:''}
  ${plans()}
